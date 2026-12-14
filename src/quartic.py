@@ -31,8 +31,8 @@ from F by PARI.
 Controls: the quartic of the other field, 43 ↔ 163, at both classes of p mod 4; the fields 11, 19, 67 with their own
 quartics.
 
-Theorem A of PROOF.md proves that, where f has three roots, g has no root mod p exactly where Sel₂(E_γ/K) = 0. So (64)
-at p ≡ 3 mod 4 is Conjecture B at d = 43, 163. The line at p ≡ 1 mod 4 is not covered.
+Theorem A of PROOF.md proves that, where f has three roots, g has no root mod p exactly where Sel₂(E_γ/K) = 0, and
+Theorem B that this is where U(p) ≡ 4 mod 8. So (64) at p ≡ 3 mod 4 is proven. The line at p ≡ 1 mod 4 is not covered.
 
 usage: uv run --with numpy --with sympy --with cypari2 python src/quartic.py [--max 300000] [--jobs 4]
 """

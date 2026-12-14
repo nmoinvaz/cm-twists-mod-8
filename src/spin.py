@@ -7,8 +7,8 @@ Then
     (65) U(p) ≡ 4 (mod 8)   exactly where   (σϖ/𝔓) = ν_d(ϖ)
 
 with ν_d(ϖ) a sign read from ϖ mod 4. Theorem A of PROOF.md proves that (σϖ/𝔓) = ν_d(ϖ) exactly where Sel₂(E_γ/K) = 0,
-and computes ν_d by the finite check of check.py, which this script reruns at start: no parameter is fitted. So (65)
-is Conjecture B, Sel₂(E_γ/K) = 0 exactly where U(p) ≡ 4 mod 8, at these primes.
+and computes ν_d by the finite check of check.py, which this script reruns at start: no parameter is fitted. Theorem B
+proves Sel₂(E_γ/K) = 0 exactly where U(p) ≡ 4 mod 8 at these primes, so (65) is proven, and this script checks it.
 
 The script computes U(p) by the L-series, as theta-laws heegner.py does, at one prime over each p below --max, and
 tests (65) at all eight generators of 𝔓 up to squares of units.
