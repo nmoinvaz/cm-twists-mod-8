@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="708" viewBox="0 0 760 708" font-family="system-ui, sans-serif">
+<style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
+<rect width="760" height="708" fill="#fcfcfb"/>
+<text x="744.0" y="22.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">L-series</text>
+<circle cx="683.0" cy="18" r="4.5" fill="#7a7668"/>
+<text x="667.0" y="22.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">Simon's descent</text>
+<circle cx="561.3" cy="18" r="4.5" fill="#1baf7a"/>
+<text x="545.3" y="22.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">descent, local conditions</text>
+<circle cx="375.8" cy="18" r="4.5" fill="#eb6834"/>
+<text x="359.8" y="22.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">the law</text>
+<circle cx="305.1" cy="18" r="4.5" fill="#2a78d6"/>
+<text x="40.0" y="40.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">d = 11: f with three roots, spin = ν₁₁</text>
+<text x="40.0" y="56.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">law (65): one generator of a prime of L over p and one Legendre symbol; ▲ Simon stopped at the cap</text>
+<line x1="176.5" y1="86.0" x2="176.5" y2="316.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="176.5" y="331.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">5</text>
+<line x1="291.1" y1="86.0" x2="291.1" y2="316.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="291.1" y="331.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">10</text>
+<line x1="405.7" y1="86.0" x2="405.7" y2="316.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="405.7" y="331.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">20</text>
+<line x1="557.2" y1="86.0" x2="557.2" y2="316.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="557.2" y="331.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">50</text>
+<line x1="671.9" y1="86.0" x2="671.9" y2="316.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="671.9" y="331.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">100</text>
+<line x1="92.0" y1="316.0" x2="702.0" y2="316.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="320.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1 µs</text>
+<line x1="92.0" y1="270.0" x2="702.0" y2="270.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="274.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">100 µs</text>
+<line x1="92.0" y1="224.0" x2="702.0" y2="224.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="228.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">10 ms</text>
+<line x1="92.0" y1="178.0" x2="702.0" y2="178.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="182.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1 s</text>
+<line x1="92.0" y1="132.0" x2="702.0" y2="132.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="136.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">100 s</text>
+<line x1="92.0" y1="86.0" x2="702.0" y2="86.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="90.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2.8 h</text>
+<line x1="92.0" y1="316.0" x2="702.0" y2="316.0" stroke="#52514e" stroke-width="1"/>
+<line x1="92.0" y1="86.0" x2="92.0" y2="316.0" stroke="#52514e" stroke-width="1"/>
+<text x="397.0" y="350.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">digits of p</text>
+<text x="35.7" y="201.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 35.7 201.0)">time to show rank 0</text>
+<g opacity="0.35"><line x1="720.0" y1="116.0" x2="720.0" y2="172.0" stroke="#52514e" stroke-width="2"/><polygon points="720.0,178.0 716.0,169.0 724.0,169.0" fill="#52514e"/><text x="720.0" y="140.0" font-size="11" fill="#52514e" text-anchor="middle" transform="rotate(90.0 720.0 147.0)">faster</text></g>
+<path d="M139.6 263.1 L206.6 260.8 L254.2 259.6 L291.1 257.9 L321.2 257.5 L368.8 256.3 L405.7 244.7 L472.8 241.9 L557.2 236.9 L671.9 226.1" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M139.6 252.7 L206.6 251.6 L254.2 250.5 L291.1 247.2 L321.2 248.2 L368.8 247.0 L405.7 235.1 L472.8 233.7 L557.2 225.4 L671.9 216.3" fill="none" stroke="#eb6834" stroke-width="2"/>
+<path d="M139.6 193.5 L206.6 192.4 L254.2 188.6 L291.1 186.6 L321.2 182.8 L368.8 175.9 L405.7 114.1 L472.8 126.6 L557.2 114.1 L671.9 114.1" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M139.6 242.8 L206.6 218.2 L254.2 193.8 L291.1 159.6 L321.2 134.8" fill="none" stroke="#7a7668" stroke-width="2"/>
+<path d="M321.2 134.8 L368.8 88.7 L371.1 86.0" fill="none" stroke="#7a7668" stroke-width="2" stroke-dasharray="5 4"/>
+<g><circle cx="139.6" cy="263.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(65), 4 digits: 199 µs</title></g>
+<g><circle cx="206.6" cy="260.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(65), 6 digits: 250 µs</title></g>
+<g><circle cx="254.2" cy="259.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(65), 8 digits: 283 µs</title></g>
+<g><circle cx="291.1" cy="257.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(65), 10 digits: 337 µs</title></g>
+<g><circle cx="321.2" cy="257.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(65), 12 digits: 349 µs</title></g>
+<g><circle cx="368.8" cy="256.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(65), 16 digits: 396 µs</title></g>
+<g><circle cx="405.7" cy="244.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(65), 20 digits: 1.3 ms</title></g>
+<g><circle cx="472.8" cy="241.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(65), 30 digits: 1.7 ms</title></g>
+<g><circle cx="557.2" cy="236.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(65), 50 digits: 2.7 ms</title></g>
+<g><circle cx="671.9" cy="226.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(65), 100 digits: 8.1 ms</title></g>
+<g><circle cx="139.6" cy="252.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 4 digits: 568 µs</title></g>
+<g><circle cx="206.6" cy="251.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 6 digits: 631 µs</title></g>
+<g><circle cx="254.2" cy="250.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 8 digits: 705 µs</title></g>
+<g><circle cx="291.1" cy="247.2" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 10 digits: 983 µs</title></g>
+<g><circle cx="321.2" cy="248.2" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 12 digits: 886 µs</title></g>
+<g><circle cx="368.8" cy="247.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 16 digits: 995 µs</title></g>
+<g><circle cx="405.7" cy="235.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 20 digits: 3.3 ms</title></g>
+<g><circle cx="472.8" cy="233.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 30 digits: 3.8 ms</title></g>
+<g><circle cx="557.2" cy="225.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 50 digits: 8.7 ms</title></g>
+<g><circle cx="671.9" cy="216.3" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 100 digits: 21.7 ms</title></g>
+<g><circle cx="139.6" cy="193.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 4 digits: 211.6 ms</title></g>
+<g><circle cx="206.6" cy="192.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 6 digits: 236.2 ms</title></g>
+<g><circle cx="254.2" cy="188.6" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 8 digits: 346.4 ms</title></g>
+<g><circle cx="291.1" cy="186.6" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 10 digits: 424.9 ms</title></g>
+<g><circle cx="321.2" cy="182.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 12 digits: 620.2 ms</title></g>
+<g><circle cx="368.8" cy="175.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 16 digits: 1.2 s</title></g>
+<g><polygon points="405.7,107.6 412.2,119.6 399.2,119.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 20 digits: stopped at 10 min</title></g>
+<g><circle cx="472.8" cy="126.6" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 30 digits: 3 min</title></g>
+<g><polygon points="557.2,107.6 563.7,119.6 550.7,119.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 50 digits: stopped at 10 min</title></g>
+<g><polygon points="671.9,107.6 678.4,119.6 665.4,119.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 100 digits: stopped at 10 min</title></g>
+<g><circle cx="139.6" cy="242.8" r="5.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>L-series sum, 4 digits: 1.5 ms</title></g>
+<g><circle cx="206.6" cy="218.2" r="5.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>L-series sum, 6 digits: 17.8 ms</title></g>
+<g><circle cx="254.2" cy="193.8" r="5.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>L-series sum, 8 digits: 206.4 ms</title></g>
+<g><circle cx="291.1" cy="159.6" r="5.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>L-series sum, 10 digits: 6.3 s</title></g>
+<g><circle cx="321.2" cy="134.8" r="5.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>L-series sum, 12 digits: 75.3 s</title></g>
+<circle cx="671.9" cy="226.1" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="665.3" y1="233.7" x2="645.9" y2="256.1" stroke="#0b0b0b" stroke-width="1"/>
+<text x="641.9" y="260.1" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="bold">(65): 8.1 ms</text>
+<circle cx="405.7" cy="114.1" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="413.0" y1="107.3" x2="433.7" y2="88.1" stroke="#0b0b0b" stroke-width="1"/>
+<text x="437.7" y="92.1" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">Simon stopped at 10 min from 20 digits</text>
+<text x="100.0" y="308.0" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">L-series, dashed beyond 12 digits as √p, a lower bound: 10⁴⁶ s at 100 digits</text>
+<text x="40.0" y="370.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">d = 43: g with no root</text>
+<text x="40.0" y="386.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">law (64): a root count of x⁴ − 2x − 1 mod p; ▲ Simon stopped at the cap, + failed</text>
+<line x1="176.5" y1="416.0" x2="176.5" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="176.5" y="661.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">5</text>
+<line x1="291.1" y1="416.0" x2="291.1" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="291.1" y="661.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">10</text>
+<line x1="405.7" y1="416.0" x2="405.7" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="405.7" y="661.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">20</text>
+<line x1="557.2" y1="416.0" x2="557.2" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="557.2" y="661.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">50</text>
+<line x1="671.9" y1="416.0" x2="671.9" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="671.9" y="661.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">100</text>
+<line x1="92.0" y1="646.0" x2="702.0" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="650.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1 µs</text>
+<line x1="92.0" y1="600.0" x2="702.0" y2="600.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="604.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">100 µs</text>
+<line x1="92.0" y1="554.0" x2="702.0" y2="554.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="558.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">10 ms</text>
+<line x1="92.0" y1="508.0" x2="702.0" y2="508.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="512.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1 s</text>
+<line x1="92.0" y1="462.0" x2="702.0" y2="462.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="466.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">100 s</text>
+<line x1="92.0" y1="416.0" x2="702.0" y2="416.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="420.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2.8 h</text>
+<line x1="92.0" y1="646.0" x2="702.0" y2="646.0" stroke="#52514e" stroke-width="1"/>
+<line x1="92.0" y1="416.0" x2="92.0" y2="646.0" stroke="#52514e" stroke-width="1"/>
+<text x="397.0" y="680.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">digits of p</text>
+<text x="35.7" y="531.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 35.7 531.0)">time to show rank 0</text>
+<g opacity="0.35"><line x1="720.0" y1="446.0" x2="720.0" y2="502.0" stroke="#52514e" stroke-width="2"/><polygon points="720.0,508.0 716.0,499.0 724.0,499.0" fill="#52514e"/><text x="720.0" y="470.0" font-size="11" fill="#52514e" text-anchor="middle" transform="rotate(90.0 720.0 477.0)">faster</text></g>
+<path d="M139.6 608.8 L206.6 606.1 L254.2 603.9 L291.1 596.8 L321.2 595.1 L368.8 592.6 L405.7 589.0 L472.8 583.9 L557.2 576.5 L671.9 562.6" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M139.6 579.4 L206.6 578.7 L254.2 578.0 L291.1 577.6 L321.2 576.1 L368.8 575.2 L405.7 563.7 L472.8 562.7 L557.2 555.7 L671.9 546.1" fill="none" stroke="#eb6834" stroke-width="2"/>
+<path d="M139.6 444.1 L206.6 444.1 L254.2 444.1 L291.1 444.1 L321.2 444.1 L368.8 444.1 L405.7 444.1 L472.8 451.9 L557.2 444.1 L671.9 444.1" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M139.6 573.1 L206.6 548.9 L254.2 523.1 L291.1 490.3 L321.2 460.6" fill="none" stroke="#7a7668" stroke-width="2"/>
+<path d="M321.2 460.6 L368.8 418.8 L370.9 416.0" fill="none" stroke="#7a7668" stroke-width="2" stroke-dasharray="5 4"/>
+<g><circle cx="139.6" cy="608.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64), 4 digits: 41 µs</title></g>
+<g><circle cx="206.6" cy="606.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64), 6 digits: 55 µs</title></g>
+<g><circle cx="254.2" cy="603.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64), 8 digits: 68 µs</title></g>
+<g><circle cx="291.1" cy="596.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64), 10 digits: 138 µs</title></g>
+<g><circle cx="321.2" cy="595.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64), 12 digits: 163 µs</title></g>
+<g><circle cx="368.8" cy="592.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64), 16 digits: 211 µs</title></g>
+<g><circle cx="405.7" cy="589.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64), 20 digits: 301 µs</title></g>
+<g><circle cx="472.8" cy="583.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64), 30 digits: 499 µs</title></g>
+<g><circle cx="557.2" cy="576.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64), 50 digits: 1.1 ms</title></g>
+<g><circle cx="671.9" cy="562.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64), 100 digits: 4.2 ms</title></g>
+<g><circle cx="139.6" cy="579.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 4 digits: 785 µs</title></g>
+<g><circle cx="206.6" cy="578.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 6 digits: 844 µs</title></g>
+<g><circle cx="254.2" cy="578.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 8 digits: 909 µs</title></g>
+<g><circle cx="291.1" cy="577.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 10 digits: 944 µs</title></g>
+<g><circle cx="321.2" cy="576.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 12 digits: 1.1 ms</title></g>
+<g><circle cx="368.8" cy="575.2" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 16 digits: 1.2 ms</title></g>
+<g><circle cx="405.7" cy="563.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 20 digits: 3.8 ms</title></g>
+<g><circle cx="472.8" cy="562.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 30 digits: 4.2 ms</title></g>
+<g><circle cx="557.2" cy="555.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 50 digits: 8.4 ms</title></g>
+<g><circle cx="671.9" cy="546.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>descent by local conditions (selmer.py), 100 digits: 22.2 ms</title></g>
+<g><polygon points="139.6,437.6 146.1,449.6 133.1,449.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 4 digits: stopped at 10 min</title></g>
+<g><polygon points="206.6,437.6 213.1,449.6 200.1,449.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 6 digits: stopped at 10 min</title></g>
+<g><polygon points="254.2,437.6 260.7,449.6 247.7,449.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 8 digits: stopped at 10 min</title></g>
+<g><polygon points="291.1,437.6 297.6,449.6 284.6,449.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 10 digits: stopped at 10 min</title></g>
+<g><polygon points="321.2,437.6 327.7,449.6 314.7,449.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 12 digits: stopped at 10 min</title></g>
+<g><polygon points="368.8,437.6 375.3,449.6 362.3,449.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 16 digits: stopped at 10 min</title></g>
+<g><polygon points="405.7,437.6 412.2,449.6 399.2,449.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 20 digits: stopped at 10 min</title></g>
+<g><polygon points="470.6,445.4 475.0,445.4 475.0,449.7 479.3,449.7 479.3,454.1 475.0,454.1 475.0,458.4 470.6,458.4 470.6,454.1 466.3,454.1 466.3,449.7 470.6,449.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 30 digits: PARI stack overflow after 5 min</title></g>
+<g><polygon points="557.2,437.6 563.7,449.6 550.7,449.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 50 digits: stopped at 10 min</title></g>
+<g><polygon points="671.9,437.6 678.4,449.6 665.4,449.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Simon's 2-descent (ell.gp), 100 digits: stopped at 10 min</title></g>
+<g><circle cx="139.6" cy="573.1" r="5.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>L-series sum, 4 digits: 1.5 ms</title></g>
+<g><circle cx="206.6" cy="548.9" r="5.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>L-series sum, 6 digits: 16.6 ms</title></g>
+<g><circle cx="254.2" cy="523.1" r="5.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>L-series sum, 8 digits: 221.6 ms</title></g>
+<g><circle cx="291.1" cy="490.3" r="5.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>L-series sum, 10 digits: 5.9 s</title></g>
+<g><circle cx="321.2" cy="460.6" r="5.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>L-series sum, 12 digits: 115.0 s</title></g>
+<circle cx="671.9" cy="562.6" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="665.3" y1="570.2" x2="645.9" y2="592.6" stroke="#0b0b0b" stroke-width="1"/>
+<text x="641.9" y="596.6" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="bold">(64): 4.2 ms</text>
+<circle cx="139.6" cy="444.1" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="146.9" y1="437.3" x2="167.6" y2="418.1" stroke="#0b0b0b" stroke-width="1"/>
+<text x="171.6" y="422.1" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">Simon stopped at 10 min from 4 digits</text>
+<text x="100.0" y="638.0" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">L-series, dashed beyond 12 digits as √p, a lower bound: 10⁴⁶ s at 100 digits</text>
+<text x="16.0" y="696.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">src/bench.py  ·  PARI 2.19.1  ·  Simon's ell.gp of 06/04/2011  ·  Apple M5, 32 GB, macOS 27.0.1</text>
+<a href="https://github.com/nmoinvaz/cm-twists-mod-8"><text x="744" y="696" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/cm-twists-mod-8</text></a>
+</svg>
