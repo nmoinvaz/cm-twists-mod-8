@@ -14,6 +14,7 @@ done
 
 uv run "${deps[@]}" python src/check.py > results/check.txt
 uv run "${deps[@]}" python src/validate.py --max 300000 --jobs 8 > results/validate.txt
+uv run "${deps[@]}" python src/bsd.py --max 300000 --jobs 8 > results/bsd.txt
 uv run "${deps[@]}" python src/spin.py --max 300000 --jobs 8 > results/spin.txt
 uv run "${deps[@]}" python src/quartic.py --max 300000 --jobs 8 > results/quartic.txt
 make -C src/c

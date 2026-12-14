@@ -1,0 +1,6 @@
+# p < 300,000, p ≡ 3 mod 4 split in K, p > 3; L-values compared below 150
+d = 11: disc 𝔭⁶ at 6485 of 6485; conductor 𝔭² at 6485 of 6485; I0* at 6485 of 6485; t = 1 + #roots at 6485 of 6485; no torsion at 6485 of 6485; Ω = 4π²|η|⁴/√p at 6485 of 6485; |Ш| = U²/4t a square at 6200 of 6200; L(E/K, 1) = |L(φ, 1)|² at 7 of 7
+d = 19: disc 𝔭⁶ at 6504 of 6504; conductor 𝔭² at 6504 of 6504; I0* at 6504 of 6504; t = 1 + #roots at 6504 of 6504; no torsion at 6504 of 6504; Ω = 4π²|η|⁴/√p at 6504 of 6504; |Ш| = U²/4t a square at 6326 of 6326; L(E/K, 1) = |L(φ, 1)|² at 7 of 7
+d = 67: disc 𝔭⁶ at 6477 of 6477; conductor 𝔭² at 6477 of 6477; I0* at 6477 of 6477; t = 1 + #roots at 6477 of 6477; no torsion at 6477 of 6477; Ω = 4π²|η|⁴/√p at 6477 of 6477; |Ш| = U²/4t a square at 6444 of 6444; L(E/K, 1) = |L(φ, 1)|² at 10 of 10
+d = 43: disc 𝔭⁶ at 6540 of 6540; conductor 𝔭² at 6540 of 6540; I0* at 6540 of 6540; t = 1 + #roots at 6540 of 6540; no torsion at 6540 of 6540; Ω = 4π²|η|⁴/√p at 6540 of 6540; |Ш| = U²/4t a square at 6387 of 6387; L(E/K, 1) = |L(φ, 1)|² at 12 of 12
+d = 163: disc 𝔭⁶ at 6518 of 6518; conductor 𝔭² at 6518 of 6518; I0* at 6518 of 6518; t = 1 + #roots at 6518 of 6518; no torsion at 6518 of 6518; Ω = 4π²|η|⁴/√p at 6518 of 6518; |Ш| = U²/4t a square at 6500 of 6500; L(E/K, 1) = |L(φ, 1)|² at 5 of 5

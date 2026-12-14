@@ -1,9 +1,9 @@
-"""Conjecture B and Lemma 3 at every prime below --max.
+"""Lemma 3 and part 2 of Theorem B at every prime below --max.
 
 For each p ≡ 3 mod 4 split in K at d = 11, 19, 43, 67, 163 it computes U(p) by the L-series as heegner.py does,
 dim Sel₂(E_γ/K) by the descent of selmer.py, and Φ of phi.py from the class of ϖ at 2 and the spin. It checks
-Φ = dim Sel₂, which is Lemma 3, and Conjecture B: Sel₂ = 0 exactly where 2 v₂(U) = 2 + v₂(t), t = 1 + #roots of f
-mod p, the least valuation BSD allows. Where U = 0 it counts the Selmer ranks.
+Φ = dim Sel₂, which is Lemma 3, and Theorem B: Sel₂ = 0 exactly where 2 v₂(U) = 2 + v₂(t), t = 1 + #roots of f
+mod p, the least valuation U(p)² = 4t·|Ш| allows. Where U = 0 it counts the Selmer ranks, none of which may be 0.
 
 usage: uv run --with numpy --with sympy --with cypari2 python src/validate.py [--max 300000] [--jobs 4]
 """
@@ -62,14 +62,16 @@ def main():
             c["Φ"] += ph == sel
             if U == 0:
                 c[(nr, "U = 0", sel)] += 1
+                c["U = 0"] += 1
+                c["B0"] += sel != 0
                 continue
             c["U ≠ 0"] += 1
             c["B"] += (sel == 0) == (2 * v2(U) == 2 + v2(1 + nr))
             c[(nr, f"v₂(U) = {v2(U)}" if v2(U) < 4 else "v₂(U) ≥ 4", sel)] += 1
         cells = "; ".join(f"{k[0]} roots, {k[1]}, dim Sel₂ = {k[2]}: {c[k]}"
                           for k in sorted((k for k in c if isinstance(k, tuple)), key=str))
-        print(f"d = {d}: {c['n']} p; Φ = dim Sel₂ at {c['Φ']}; Conjecture B, Sel₂ = 0 exactly where v₂(U) is least, "
-              f"at {c['B']} of {c['U ≠ 0']} with U ≠ 0; {cells}")
+        print(f"d = {d}: {c['n']} p; Φ = dim Sel₂ at {c['Φ']}; Theorem B, Sel₂ = 0 exactly where v₂(U) is least, "
+              f"at {c['B']} of {c['U ≠ 0']} with U ≠ 0, and Sel₂ ≠ 0 at {c['B0']} of {c['U = 0']} with U = 0; {cells}")
 
 
 if __name__ == "__main__":
