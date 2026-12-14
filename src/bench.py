@@ -1,14 +1,16 @@
 """Time to show rank 0 for E_γ at one prime p, against the size of p.
 
 At d = 11, primes where f has three roots and the spin equals ν_d, and at d = 43, primes where g has no root, so that
-Sel₂(E_γ/K) = 0 by Theorem A and rank 0 follows. Methods:
-  - the law: (65)'s spin with ν_d from results/nu.json, or (64)'s root count of g;
+Sel₂(E_γ/K) = 0 by Theorem A and rank 0 follows. Methods, ours first:
+  - the law: (65)'s spin with ν_d from results/nu.json, or (64)'s root count of g, in Python and in C (src/c/law.c);
   - the 2-descent by local conditions of selmer.py;
   - Denis Simon's 2-descent over number fields, ell.gp as SageMath ships it, stopped after --cap seconds;
-  - the L-series sum of heegner.py, which gives U(p), up to --lmax digits.
-Each time excludes the setup of the fields, done once per d. Writes results/bench.json for graph.py.
+  - the L-series sum of heegner.py, which gives U(p), to --lmax digits, and in C (src/c/lseries.c) to --cmax.
+Each time excludes the setup of the fields, done once per d. The law and the descent take the median of five runs.
+With --reuse, Simon's times and the L-series come from the last results/bench.json where p is the same.
+Writes results/bench.json for graph.py. Build the C programs first with make -C src/c.
 
-usage: uv run --with numpy --with sympy --with cypari2 python src/bench.py [--cap 600] [--lmax 12] [--jobs 4]
+usage: uv run --with numpy --with sympy --with cypari2 python src/bench.py [--cap 600] [--jobs 4] [--reuse]
 """
 
 import argparse
@@ -16,11 +18,24 @@ import json
 import multiprocessing
 import os
 import random
+import statistics
+import subprocess
 import time
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 DIGITS = (4, 6, 8, 10, 12, 16, 20, 30, 50, 100)
 G43 = [-1, -2, 0, 0, 1]                                                  # x⁴ − 2x − 1, low to high
+BUILD = os.path.join(ROOT, "build")
+RUNS = 5
+
+
+def median_time(f, *a):
+    """the median time of RUNS calls of f, and its last result"""
+    ts = []
+    for _ in range(RUNS):
+        t, res = f(*a)
+        ts.append(t)
+    return statistics.median(ts), res
 
 
 def pick(F, D, seed):
@@ -69,14 +84,31 @@ def descent(F, p):
     return time.perf_counter() - t, s == 0
 
 
+def omega(d, p):
+    """r with ω ≡ r mod 𝔭, a root of x² − x + (d + 1)/4 mod p"""
+    pari = F_pari()
+    return int(pari.lift(pari.polrootsmod(pari(f"x^2 - x + {(d + 1) // 4}"), p)[0]))
+
+
 def lseries(d, p):
     from heegner import lval
-    r = next(x for x in range(p) if (x * x - x + (d + 1) // 4) % p == 0) if p < 10 ** 7 else None
-    if r is None:
-        r = int(F_pari().lift(F_pari().polrootsmod(F_pari()(f"x^2 - x + {(d + 1) // 4}"), p)[0]))
+    r = omega(d, p)
     t = time.perf_counter()
     lval(d, p, r)
     return time.perf_counter() - t
+
+
+def lseries_c(d, p):
+    out = subprocess.run([os.path.join(BUILD, "lseries"), str(d), str(p), str(omega(d, p))], capture_output=True,
+                         text=True, check=True).stdout.split()
+    return float(out[3])
+
+
+def law_c(d, ps):
+    """the C law at each p: whether it gives Sel₂ = 0, and the median time"""
+    out = subprocess.run([os.path.join(BUILD, "law"), str(d), os.path.join(ROOT, "results", "nu.json")]
+                         + [str(p) for p in ps], capture_output=True, text=True, check=True).stdout
+    return {int(p): (ok == "1", float(us) * 1e-6) for p, ok, us in (line.split() for line in out.splitlines())}
 
 
 def simon(args):
@@ -111,6 +143,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cap", type=int, default=600)
     ap.add_argument("--lmax", type=int, default=12)
+    ap.add_argument("--cmax", type=int, default=14)
+    ap.add_argument("--reuse", action="store_true")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--simon", default=os.path.join(ROOT, "simon"))
     ap.add_argument("--digits", default=",".join(map(str, DIGITS)))
@@ -118,31 +152,47 @@ def main():
     import selmer
     digits = [int(x) for x in args.digits.split(",")]
     nu = json.load(open(os.path.join(ROOT, "results", "nu.json")))
+    out = os.path.join(ROOT, "results", "bench.json")
+    old = {}
+    if args.reuse and os.path.exists(out):
+        prev = json.load(open(out))
+        if prev["cap"] == args.cap:
+            old = {(r["d"], r["p"]): r for r in prev["rows"]}
     rows = []
     for d in (11, 43):
         F = selmer.Field(d)
         F.selmer(pick(F, 4, 0))                                          # fills the cache of 2-adic images
-        for D in digits:
-            p = pick(F, D, D)
-            tl, ok = law(d, p, F, nu.get(str(d), {}))
-            td, okd = descent(F, p)
-            assert ok and okd, (d, p)
-            row = {"d": d, "digits": D, "p": str(p), "law": tl, "descent": td}
-            if D <= args.lmax:
+        ps = [pick(F, D, D) for D in digits]
+        lc = law_c(d, ps)
+        for D, p in zip(digits, ps):
+            tl, ok = median_time(law, d, p, F, nu.get(str(d), {}))
+            td, okd = median_time(descent, F, p)
+            okc, tc = lc[p]
+            assert ok and okd and okc, (d, p)
+            row = {"d": d, "digits": D, "p": str(p), "law": tl, "law_c": tc, "descent": td}
+            prev = old.get((d, str(p)), {})
+            for k in ("lseries", "lseries_c", "simon", "simon_rank"):
+                if k in prev:
+                    row[k] = prev[k]
+            if D <= args.lmax and "lseries" not in row:
                 row["lseries"] = lseries(d, p)
+            if D <= args.cmax and "lseries_c" not in row:
+                row["lseries_c"] = lseries_c(d, p)
             rows.append(row)
-            print(f"d = {d}, {D} digits: law {tl * 1e3:.2f} ms, descent {td * 1e3:.1f} ms"
-                  + (f", L-series {row['lseries']:.2f} s" if "lseries" in row else ""), flush=True)
+            print(f"d = {d}, {D} digits: law {tl * 1e3:.3f} ms, in C {tc * 1e3:.3f} ms, descent {td * 1e3:.1f} ms"
+                  + (f", L-series {row['lseries']:.2f} s" if "lseries" in row else "")
+                  + (f", in C {row['lseries_c']:.2f} s" if "lseries_c" in row else ""), flush=True)
+    todo = [r for r in rows if "simon" not in r]
     ctx = multiprocessing.get_context("spawn")
     with ctx.Pool(args.jobs, maxtasksperchild=1) as pool:
-        res = pool.map(simon, [(r["d"], int(r["p"]), args.cap, args.simon) for r in rows], chunksize=1)
-    for r, (d, p, t, s) in zip(rows, res):
+        res = pool.map(simon, [(r["d"], int(r["p"]), args.cap, args.simon) for r in todo], chunksize=1)
+    for r, (d, p, t, s) in zip(todo, res):
         r["simon"] = t
         r["simon_rank"] = s
         what = "stopped at the cap" if s is None else f"Sel₂ rank {s}" if isinstance(s, int) else f"failed: {s}"
         print(f"d = {d}, {r['digits']} digits: Simon {t:.1f} s, {what}", flush=True)
-    out = os.path.join(ROOT, "results", "bench.json")
-    json.dump({"cap": args.cap, "lmax": args.lmax, "rows": rows}, open(out, "w"), indent=1)
+    json.dump({"cap": args.cap, "lmax": args.lmax, "cmax": args.cmax, "runs": RUNS, "rows": rows}, open(out, "w"),
+              indent=1)
 
 
 if __name__ == "__main__":
