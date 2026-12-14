@@ -1,0 +1,4 @@
+# p < 300,000, p ≡ 3 mod 4 split in K with f of three roots mod p; ν_d from Theorem A, not fitted
+(65) d = 11: 2162 p, U ≡ 4 mod 8 at 1087, U = 0 at 285 (spin ≠ ν at 285); (σϖ/𝔓) = ν_d(ϖ) exactly where U ≡ 4 mod 8 at 1877 of 1877; the eight generators agree at 2162 of 2162; controls, the spin alone 974, the other spin 691
+(65) d = 19: 2176 p, U ≡ 4 mod 8 at 1096, U = 0 at 178 (spin ≠ ν at 178); (σϖ/𝔓) = ν_d(ϖ) exactly where U ≡ 4 mod 8 at 1998 of 1998; the eight generators agree at 2176 of 2176; controls, the spin alone 993, the other spin 775
+(65) d = 67: 2155 p, U ≡ 4 mod 8 at 1058, U = 0 at 33 (spin ≠ ν at 33); (σϖ/𝔓) = ν_d(ϖ) exactly where U ≡ 4 mod 8 at 2122 of 2122; the eight generators agree at 2155 of 2155; controls, the spin alone 1078, the other spin 779
