@@ -33,8 +33,8 @@ FIELDS = (11, 19, 67)
 def nu_table(P):
     """ν_d by the class of ϖ in L_𝔔^×/□: the spin with Sel₂ = 0, by Theorem A's finite check"""
     tab = {}
-    for c, x in check.reps(P.F).items():
-        if int(pari.norm(pari.Mod(x, P.F.h))) % 4 == 3:
+    for c, x in check.class_reps(P.F).items():
+        if int(pari.norm(pari.Mod(x, P.F.Lpol))) % 4 == 3:
             a, b = P.three(x, 1), P.three(x, -1)
             assert sorted((a, b)) == [0, 2]
             tab[c] = 1 if a == 0 else -1
@@ -47,32 +47,23 @@ def init():
     NU = {d: nu_table(PH[d]) for d in FIELDS}
 
 
-def legendre(e, p):
-    return 1 if e ** ((p - 1) // 2) == 1 else -1
-
-
 def job(job):
     d, p = job
     F = PH[d].F
-    L, h = F.L, F.h
-    pi, g, r, s = F.twist(p)
-    piL = F.KtoL(pi)
-    Ps = [P for P in pari.idealprimedec(L, p) if int(pari.nfeltval(L, piL, P)) > 0]
+    lam, gam, r, s = F.twist(p)
+    Ps = F.primes_over(F.KtoL(lam), p)
     if len(Ps) != 3:
         return None
-    m = pari.nfmodprinit(L, Ps[0])
-    w = pari.lift(pari.nfbasistoalg(L, pari.bnfisprincipal(L, Ps[0], 1)[1]))
-    out = []
-    for mask in range(8):
+    modpr = pari.nfmodprinit(F.L, Ps[0])
+    w = F.generator(Ps[0])
+    out = []                                                             # (ν_d, spin, other spin) at each generator
+    for mask in range(8):                                                # ϖ times a product of −1, ε₁, ε₂
         x = w
         for i, u in enumerate(F.units):
             if mask >> i & 1:
-                x = pari.lift(pari.Mod(x * u, h))
-        c = tuple(F.c2(x)[1:])
-        out.append((NU[d][c], legendre(pari.nfmodpr(L, F.sigma(x), m), p),
-                    legendre(pari.nfmodpr(L, F.sigma(x, 2), m), p)))
-    U = uval(d, p, r)
-    return d, p, U, out
+                x = F.mulL(x, u)
+        out.append((NU[d][F.unit_class(x)], F.legendre(F.sigma(x), modpr, p), F.legendre(F.sigma(x, 2), modpr, p)))
+    return d, p, uval(d, p, r), out
 
 
 def main():

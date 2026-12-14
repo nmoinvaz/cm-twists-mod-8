@@ -26,10 +26,10 @@ FIELDS = (11, 19, 67, 43, 163)
 
 def check(F, p, lmax):
     d, K = F.d, F.K
-    pi, g, r, s = F.twist(p)
-    E = pari.ellinit([0, 0, 0, -27 * F.c4 * g ** 2, -54 * F.c6 * g ** 3], K)
+    lam, gam, r, s = F.twist(p)
+    E = F.curve(gam)
     Em = pari.ellminimalmodel(E)
-    P = next(P for P in pari.idealprimedec(K, p) if int(pari.nfeltval(K, pi, P)) > 0)
+    P = next(P for P in pari.idealprimedec(K, p) if int(pari.nfeltval(K, lam, P)) > 0)                  # 𝔭
     out = {}
     fa = pari.idealfactor(K, Em.disc())
     out["disc 𝔭⁶"] = len(fa[0]) == 1 and fa[0][0] == P and int(fa[1][0]) == 6

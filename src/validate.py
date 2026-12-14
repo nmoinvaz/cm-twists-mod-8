@@ -28,17 +28,15 @@ def job(job):
     d, p = job
     P = PH[d]
     F = P.F
-    pi, g, r, s = F.twist(p)
-    piL = F.KtoL(pi)
-    Ps = [Q for Q in pari.idealprimedec(F.L, p) if int(pari.nfeltval(F.L, piL, Q)) > 0]
+    lam, gam, r, s = F.twist(p)
+    Ps = F.primes_over(F.KtoL(lam), p)
     if len(Ps) == 3:
-        w = pari.lift(pari.nfbasistoalg(F.L, pari.bnfisprincipal(F.L, Ps[0], 1)[1]))
-        e = pari.nfmodpr(F.L, F.sigma(w), pari.nfmodprinit(F.L, Ps[0]))
-        ph = P.three(w, 1 if e ** ((p - 1) // 2) == 1 else -1)
+        w = F.generator(Ps[0])
+        ph = P.three(w, F.legendre(F.sigma(w), pari.nfmodprinit(F.L, Ps[0]), p))
     else:
-        ph = P.none(pi)
-    U = uval(d, p, r)
-    return d, p, 3 if len(Ps) == 3 else 0, U, F.selmer(p), ph
+        ph = P.none(lam)
+    nroots = 3 if len(Ps) == 3 else 0                                    # of f mod p
+    return d, p, nroots, uval(d, p, r), F.selmer(p), ph
 
 
 def main():

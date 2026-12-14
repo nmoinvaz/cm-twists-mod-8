@@ -22,6 +22,11 @@ import statistics
 import subprocess
 import time
 
+import selmer
+from lvalue import lval
+from quartic import nroots
+
+pari = selmer.pari
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 DIGITS = (4, 6, 8, 10, 12, 16, 20, 30, 50, 100)
 G43 = [-1, -2, 0, 0, 1]                                                  # x⁴ − 2x − 1, low to high
@@ -40,8 +45,6 @@ def median_time(f, *a):
 
 def pick(F, D, seed):
     """a D-digit prime p ≡ 3 mod 4 split in K where the law gives Sel₂ = 0"""
-    from quartic import nroots
-    pari = F_pari()
     d = F.d
     rng = random.Random(seed)
     while True:
@@ -58,24 +61,15 @@ def pick(F, D, seed):
 
 def law(d, p, F, nu):
     """(64): g has no root mod p; (65): the spin at a prime of L of degree 1 over p equals ν_d"""
-    from quartic import nroots
-    pari = F_pari()
     t = time.perf_counter()
     if d == 43:
         ok = nroots(G43, p) == 0
     else:
-        L = F.L
-        P = next(P for P in pari.idealprimedec(L, p) if int(P[3]) == 1)
-        w = pari.lift(pari.nfbasistoalg(L, pari.bnfisprincipal(L, P, 1)[1]))
-        e = pari.nfmodpr(L, F.sigma(w), pari.nfmodprinit(L, P))
-        spin = 1 if e ** ((p - 1) // 2) == 1 else -1
-        ok = spin == nu["".join(map(str, F.c2(w)[1:]))]
+        P = next(P for P in pari.idealprimedec(F.L, p) if int(P[3]) == 1)
+        w = F.generator(P)
+        spin = F.legendre(F.sigma(w), pari.nfmodprinit(F.L, P), p)
+        ok = spin == nu["".join(map(str, F.unit_class(w)))]
     return time.perf_counter() - t, ok
-
-
-def F_pari():
-    import selmer
-    return selmer.pari
 
 
 def descent(F, p):
@@ -84,22 +78,20 @@ def descent(F, p):
     return time.perf_counter() - t, s == 0
 
 
-def omega(d, p):
+def omega_mod_p(d, p):
     """r with ω ≡ r mod 𝔭, a root of x² − x + (d + 1)/4 mod p"""
-    pari = F_pari()
     return int(pari.lift(pari.polrootsmod(pari(f"x^2 - x + {(d + 1) // 4}"), p)[0]))
 
 
 def lseries(d, p):
-    from lvalue import lval
-    r = omega(d, p)
+    r = omega_mod_p(d, p)
     t = time.perf_counter()
     lval(d, p, r)
     return time.perf_counter() - t
 
 
 def lseries_c(d, p):
-    out = subprocess.run([os.path.join(BUILD, "lseries"), str(d), str(p), str(omega(d, p))], capture_output=True,
+    out = subprocess.run([os.path.join(BUILD, "lseries"), str(d), str(p), str(omega_mod_p(d, p))], capture_output=True,
                          text=True, check=True).stdout.split()
     return float(out[3])
 
@@ -114,17 +106,15 @@ def law_c(d, ps):
 def simon(args):
     """Simon's bnfellrank on E_γ in a fresh process, stopped after cap seconds"""
     d, p, cap, path = args
-    import selmer
     from cysignals.alarm import AlarmInterrupt, alarm, cancel_alarm
-    pari = selmer.pari
     F = selmer.Field(d)
     for f in ("ell.gp", "qfsolve.gp", "resultant3.gp"):
         pari(f'read("{os.path.abspath(os.path.join(path, f))}")')
     pari("DEBUGLEVEL_ell = 0; LIM1 = 2; LIM3 = 4; LIMTRIV = 2; MAXPROB = 20; LIMBIGPRIME = 30")
     pari("default(realprecision, 400)")
     pari(f"bnfK = bnfinit(y^2 + {d}, 1)")
-    pi, g, r, s = F.twist(p)
-    gy = pari.subst(pari.lift(pari.Mod(g, F.Kpol)), "t", pari("(1 + y)/2"))
+    lam, gam, r, s = F.twist(p)
+    gy = pari.subst(pari.lift(pari.Mod(gam, F.Kpol)), "t", pari("(1 + y)/2"))          # γ in K = Q(y), y = √−d
     pari(f"g = Mod({gy}, y^2 + {d}); ell = [0, 0, 0, -27*{F.c4}*g^2, -54*{F.c6}*g^3]")
     t = time.perf_counter()
     try:
@@ -149,7 +139,6 @@ def main():
     ap.add_argument("--simon", default=os.path.join(ROOT, "simon"))
     ap.add_argument("--digits", default=",".join(map(str, DIGITS)))
     args = ap.parse_args()
-    import selmer
     digits = [int(x) for x in args.digits.split(",")]
     nu = json.load(open(os.path.join(ROOT, "results", "nu.json")))
     out = os.path.join(ROOT, "results", "bench.json")
