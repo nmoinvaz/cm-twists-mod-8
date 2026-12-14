@@ -7,7 +7,7 @@ For each p ≡ 3 mod 4 split in K, p > 3, at d = 11, 19, 43, 67, 163, and the tw
   - E_γ(K) has no torsion;
   - the period Ω(E_γ) = 2·Area(Λ)/√d of the Néron lattice Λ equals 4π²|η(ω)|⁴/√p, ω = (1 + √−d)/2;
   - where U(p) ≠ 0, |Ш| = U²/4t is a perfect square, as Cassels's pairing requires;
-  - below --lmax, PARI's L(E_γ/K, 1) equals |L(φ, 1)|² for φ((β)) = (β/𝔭)β, as heegner.lval sums it.
+  - below --lmax, PARI's L(E_γ/K, 1) equals |L(φ, 1)|² for φ((β)) = (β/𝔭)β, as lvalue.lval sums it.
 
 usage: uv run --with numpy --with cypari2 python src/bsd.py [--max 300000] [--lmax 150] [--jobs 4]
 """
@@ -18,7 +18,7 @@ import multiprocessing
 from collections import Counter
 
 import selmer
-from heegner import eta2, lval, primes
+from lvalue import lval, primes, uval
 
 pari = selmer.pari
 FIELDS = (11, 19, 67, 43, 163)
@@ -46,12 +46,12 @@ def check(F, p, lmax):
     omega = 2 * abs(pari.imag(pari.conj(w1) * w2)) / pari.sqrt(d)
     pred = 4 * pari.Pi() ** 2 * abs(pari.eta(w, 1)) ** 4 / pari.sqrt(p)
     out["Ω = 4π²|η|⁴/√p"] = abs(omega / pred - 1) < pari("1e-30")
-    Lphi = abs(lval(d, p, r)[0])
-    U = round(p ** 0.25 * Lphi / (math.pi * eta2(d)))
+    U = uval(d, p, r)
     if U:
         sha, rem = divmod(U * U, 4 * t)
         out["|Ш| = U²/4t a square"] = rem == 0 and math.isqrt(sha) ** 2 == sha
     if p < lmax:
+        Lphi = abs(lval(d, p, r)[0])
         Lk = float(pari.lfun(pari.lfuncreate(E), 1))
         out["L(E/K, 1) = |L(φ, 1)|²"] = abs(Lk - Lphi ** 2) < 1e-8 * max(1, Lphi ** 2)
     return out

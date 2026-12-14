@@ -5,7 +5,7 @@ This file proves Theorem A, the Selmer half of laws (64) and (65), and Theorem B
 ## Setting
 
 - **The field.** Let $`d \in \{11, 19, 43, 67, 163\}`$, $`K = \mathbb Q(\sqrt{-d})`$ and $`\omega = (1 + \sqrt{-d})/2`$.
-- **The curve.** $`E`$ is Gross's curve $`y^2 = f(x)`$ with $`f = x^3 - 27c_4x - 54c_6`$, with $`c_4, c_6`$ as in theta-laws [`heegner.py`](src/heegner.py).
+- **The curve.** $`E`$ is Gross's curve $`y^2 = f(x)`$ with $`f = x^3 - 27c_4x - 54c_6`$, with $`c_4, c_6`$ as in [`lvalue.py`](src/lvalue.py).
 - **The cubic field.** Let $`\theta`$ be a root of $`f`$. Then $`L = K(\theta) = K(E[2])`$ is cyclic of degree 3 over $`K`$; let $`\sigma`$ generate $`\mathrm{Gal}(L/K)`$.
 - **The prime.** Let $`p > 3`$, $`p \equiv 3 \pmod 4`$, split in $`K`$, $`\mathfrak p = (\lambda)`$ a prime over $`p`$, and $`\gamma = \pm\sqrt{-d}\,\lambda`$, with the sign of Lemma 1.
 - **The twist.** The twist is

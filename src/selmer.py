@@ -9,7 +9,7 @@ import sys
 
 import cypari2
 
-from heegner import CURVES
+from lvalue import CURVES
 
 pari = cypari2.Pari()
 pari.allocatemem(2 * 10 ** 9, silent=True)

@@ -1,6 +1,6 @@
 """Lemma 3 and part 2 of Theorem B at every prime below --max.
 
-For each p ≡ 3 mod 4 split in K at d = 11, 19, 43, 67, 163 it computes U(p) by the L-series as heegner.py does,
+For each p ≡ 3 mod 4 split in K at d = 11, 19, 43, 67, 163 it computes U(p) by the L-series of lvalue.py,
 dim Sel₂(E_γ/K) by the descent of selmer.py, and Φ of phi.py from the class of ϖ at 2 and the spin. It checks
 Φ = dim Sel₂, which is Lemma 3, and Theorem B: Sel₂ = 0 exactly where 2 v₂(U) = 2 + v₂(t), t = 1 + #roots of f
 mod p, the least valuation U(p)² = 4t·|Ш| allows. Where U = 0 it counts the Selmer ranks, none of which may be 0.
@@ -9,19 +9,14 @@ usage: uv run --with numpy --with cypari2 python src/validate.py [--max 300000] 
 """
 
 import argparse
-import math
 import multiprocessing
 from collections import Counter
 
 import phi
-from heegner import eta2, lval, primes
+from lvalue import primes, uval, v2
 from phi import pari
 
 FIELDS = (11, 19, 67, 43, 163)
-
-
-def v2(n):
-    return 99 if n == 0 else (n & -n).bit_length() - 1
 
 
 def init():
@@ -42,7 +37,7 @@ def job(job):
         ph = P.three(w, 1 if e ** ((p - 1) // 2) == 1 else -1)
     else:
         ph = P.none(pi)
-    U = round(p ** 0.25 * abs(lval(d, p, r)[0]) / (math.pi * eta2(d)))
+    U = uval(d, p, r)
     return d, p, 3 if len(Ps) == 3 else 0, U, F.selmer(p), ph
 
 

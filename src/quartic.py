@@ -1,9 +1,9 @@
-"""Law 64: the next power of 2 in U(p) of (53), from an S4 quartic, at d = 43 and 163.
+"""Law 64: the next power of 2 in U(p), from an S4 quartic, at d = 43 and 163.
 
-With d, E, p, 𝔭 and U(p) = p^¼ |L(φ, 1)| / (π |η(z_d)|²) as in (53), let F = Q(θ) be the cubic field of the 2-division
-cubic f of (54), of discriminant −4d, and ε the unit of F of norm 1 that generates its units up to sign. Let g be the
-minimal polynomial of √ε₁ + √ε₂ + √ε₃ over the conjugates of ε, with signs whose product is 1. Then g is an S4
-quartic with cubic resolvent F and quadratic subfield K, and after polredabs
+With d, E, p, 𝔭 and U(p) = p^¼ |L(φ, 1)| / (π |η(ω)|²) as in lvalue.py, let F = Q(θ) be the cubic field of the
+2-division cubic f of (54), of discriminant −4d, and ε the unit of F of norm 1 that generates its units up to sign.
+Let g be the minimal polynomial of √ε₁ + √ε₂ + √ε₃ over the conjugates of ε, with signs whose product is 1. Then g is
+an S4 quartic with cubic resolvent F and quadratic subfield K, and after polredabs
 
     d = 43:   g = x⁴ − 2x − 1           of discriminant −2⁴·43
     d = 163:  g = x⁴ − 2x² − 2x − 2     of discriminant −2⁴·163
@@ -22,7 +22,7 @@ of 2 gives (64), as none gives the next power of 2 at d = 11, 19, 67 in (54).
 
 At d = 11, 19, 67 the same construction gives quartics of discriminant −2⁸·d, and they say nothing.
 
-The script computes U(p) as heegner.py does, at one prime over each p below --max, and g from F by PARI.
+The script computes U(p) by the L-series of lvalue.py, at one prime over each p below --max, and g from F by PARI.
 
 Controls: the quartic of the other field, 43 ↔ 163; the fields 11, 19, 67 with their own quartics.
 
@@ -34,13 +34,12 @@ usage: uv run --with numpy --with cypari2 python src/quartic.py [--max 300000] [
 
 import argparse
 import itertools
-import math
 import multiprocessing
 from collections import Counter
 
 import cypari2
 
-from heegner import CURVES, eta2, lval, primes
+from lvalue import CURVES, primes, uval, v2
 
 FIELDS = (43, 163, 11, 19, 67)
 OTHER = {43: 163, 163: 43}
@@ -125,9 +124,8 @@ def init(qs, us):
 def job(job):
     d, p = job
     r = next(x for x in range(p) if (x * x - x + (d + 1) // 4) % p == 0)
-    U = round(p ** 0.25 * abs(lval(d, p, r)[0]) / (math.pi * eta2(d)))
-    v = 9 if U == 0 else (U & -U).bit_length() - 1
-    lev = "zero" if U == 0 else ("4 mod 8" if v == 2 else ("8 |" if v >= 3 else "2 mod 4"))
+    U = uval(d, p, r)
+    lev = "zero" if U == 0 else {1: "2 mod 4", 2: "4 mod 8"}.get(v2(U), "8 |")
     c = Counter()
     c["n"] += 1
     n = nroots(G[d], p)

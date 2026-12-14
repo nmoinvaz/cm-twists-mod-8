@@ -1,8 +1,8 @@
 """Law 65: U(p) mod 8 at d = 11, 19, 67, where f has three roots mod p, is a spin.
 
-With d, E, p, 𝔭 and U(p) as in theta-laws (53) and f as in (54), let d = 11, 19 or 67 and let f have three roots mod
-p, so that 4 | U(p). Let L = K(E[2]), σ a generator of Gal(L/K), 𝔓 a prime of L over 𝔭 and ϖ a generator of 𝔓.
-Then
+With d, E, p, 𝔭 and U(p) as in lvalue.py and f the 2-division cubic of E, let d = 11, 19 or 67 and let f have three
+roots mod p, so that 4 | U(p). Let L = K(E[2]), σ a generator of Gal(L/K), 𝔓 a prime of L over 𝔭 and ϖ a generator
+of 𝔓. Then
 
     (65) U(p) ≡ 4 (mod 8)   exactly where   (σϖ/𝔓) = ν_d(ϖ)
 
@@ -10,7 +10,7 @@ with ν_d(ϖ) a sign read from ϖ mod 4. Theorem A of PROOF.md proves that (σϖ
 and computes ν_d by the finite check of check.py, which this script reruns at start: no parameter is fitted. Theorem B
 proves Sel₂(E_γ/K) = 0 exactly where U(p) ≡ 4 mod 8 at these primes, so (65) is proven, and this script checks it.
 
-The script computes U(p) by the L-series, as theta-laws heegner.py does, at one prime over each p below --max, and
+The script computes U(p) by the L-series of lvalue.py, at one prime over each p below --max, and
 tests (65) at all eight generators of 𝔓 up to squares of units.
 
 Controls: the spin alone, (σϖ/𝔓) = 1; the other spin, (σ²ϖ/𝔓) = ν_d(ϖ).
@@ -19,13 +19,12 @@ usage: uv run --with numpy --with cypari2 python src/spin.py [--max 300000] [--j
 """
 
 import argparse
-import math
 import multiprocessing
 from collections import Counter
 
 import check
 import phi
-from heegner import eta2, lval, primes
+from lvalue import primes, uval
 from phi import pari
 
 FIELDS = (11, 19, 67)
@@ -72,7 +71,7 @@ def job(job):
         c = tuple(F.c2(x)[1:])
         out.append((NU[d][c], legendre(pari.nfmodpr(L, F.sigma(x), m), p),
                     legendre(pari.nfmodpr(L, F.sigma(x, 2), m), p)))
-    U = round(p ** 0.25 * abs(lval(d, p, r)[0]) / (math.pi * eta2(d)))
+    U = uval(d, p, r)
     return d, p, U, out
 
 

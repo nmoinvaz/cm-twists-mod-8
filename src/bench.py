@@ -5,7 +5,7 @@ Sel₂(E_γ/K) = 0 by Theorem A and rank 0 follows. Methods, ours first:
   - the law: (65)'s spin with ν_d from results/nu.json, or (64)'s root count of g, in Python and in C (src/c/law.c);
   - the 2-descent by local conditions of selmer.py;
   - Denis Simon's 2-descent over number fields, ell.gp as SageMath ships it, stopped after --cap seconds;
-  - the L-series sum of heegner.py, which gives U(p), to --lmax digits, and in C (src/c/lseries.c) to --cmax.
+  - the L-series sum of lvalue.py, which gives U(p), to --lmax digits, and in C (src/c/lseries.c) to --cmax.
 Each time excludes the setup of the fields, done once per d. The law and the descent take the median of five runs.
 With --reuse, Simon's times and the L-series come from the last results/bench.json where p is the same.
 Writes results/bench.json for graph.py. Build the C programs first with make -C src/c.
@@ -91,7 +91,7 @@ def omega(d, p):
 
 
 def lseries(d, p):
-    from heegner import lval
+    from lvalue import lval
     r = omega(d, p)
     t = time.perf_counter()
     lval(d, p, r)

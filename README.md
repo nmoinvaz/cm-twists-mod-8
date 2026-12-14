@@ -103,6 +103,7 @@ By Theorem A, the right sides say $`\mathrm{Sel}_2(E_\gamma/K) = 0`$. By Theorem
 
 | script | does |
 |---|---|
+| [`lvalue.py`](src/lvalue.py) | $`U(p)`$ by the L-series |
 | [`selmer.py`](src/selmer.py) | $`\mathrm{Sel}_2(E_\gamma/K)`$ by local conditions |
 | [`phi.py`](src/phi.py) | the same, from the class of $`\varpi`$ at 2 and the spin |
 | [`check.py`](src/check.py) | the finite check of Theorem A, and $`\nu_d`$ |
@@ -110,10 +111,10 @@ By Theorem A, the right sides say $`\mathrm{Sel}_2(E_\gamma/K) = 0`$. By Theorem
 | [`validate.py`](src/validate.py) | Lemma 3 and Theorem B at every prime |
 | [`bsd.py`](src/bsd.py) | the inputs of Theorem B at every prime |
 | [`c/law.c`](src/c/law.c) | (65) and (64) in C, with PARI's library |
-| [`c/lseries.c`](src/c/lseries.c) | the L-series sum of `heegner.py` in C |
+| [`c/lseries.c`](src/c/lseries.c) | the L-series sum of `lvalue.py` in C |
 | [`bench.py`](src/bench.py), [`graph.py`](src/graph.py) | the timings and the graph |
 
-[`heegner.py`](src/heegner.py) and [`common.py`](src/common.py) come unchanged from theta-laws. They compute $`U(p)`$ by the L-series. [`data_graphs.py`](src/data_graphs.py) is vendored for the graph.
+[`lvalue.py`](src/lvalue.py) is adapted from theta-laws `heegner.py`. [`data_graphs.py`](src/data_graphs.py) is vendored for the graph.
 
 `./run.sh` regenerates everything. It needs `uv`, and PARI's C library for `src/c` (`brew install pari`); the Python scripts get PARI from `cypari2`.
 

@@ -1,7 +1,7 @@
-/* L(φ, 1) by the sum of heegner.lval, in C: φ((β)) = (β/𝔭) β, 𝔭 = (p, ω − r), ω = (1 + √−d)/2, and U(p).
+/* L(φ, 1) by the sum of lvalue.lval, in C: φ((β)) = (β/𝔭) β, 𝔭 = (p, ω − r), ω = (1 + √−d)/2, and U(p).
 
    The sum runs over β = a + bω, one of each ±β, with N(β) ≤ 12√(dp) + 10, at the cuts 0.8, 1 and 1.25 of the
-   approximate functional equation. Two cuts give the root number and the third the error, as in heegner.py.
+   approximate functional equation. Two cuts give the root number and the third the error, as in lvalue.py.
    p < 2⁶³.
 
    usage: lseries d p r   prints "U |L| error seconds" */
@@ -76,7 +76,7 @@ int main(int argc, char **argv)
             for (int j = 0; j < 3; j++) S[j] += beta * exp(k[j] * (double)n);
         }
     }
-    /* half(x) of heegner.py is (S(x), conj S(1/x)) */
+    /* at(x) of lvalue.py is (S(x), conj S(1/x)) */
     double complex a1 = S[1], b1 = conj(S[1]), a2 = S[2], b2 = conj(S[0]), a3 = S[0], b3 = conj(S[2]);
     double complex w = (a1 - a2) / (b2 - b1);                           /* the root number, from two cuts */
     double complex L = a1 + w * b1;
