@@ -103,7 +103,7 @@ With Theorem A, the first sentence is (65) at $`d = 11, 19, 67`$ and (64) at $`d
 
 Let $`E'/K`$ be an elliptic curve with CM by $`O_K`$.
 
-**BSD.** [Burungale and Flach](https://arxiv.org/abs/2206.09874), Corollary 1, to appear in the Cambridge Journal of Mathematics: if $`L(E'/K, 1) \ne 0`$, then $`E'(K)`$ and $`Ш(E'/K)`$ are finite, and
+**BSD.** [Burungale and Flach](https://arxiv.org/abs/2206.09874), Corollary 1, Camb. J. Math. 12 (2024) 357–415: if $`L(E'/K, 1) \ne 0`$, then $`E'(K)`$ and $`Ш(E'/K)`$ are finite, and
 
 ```math
 \frac{L(E'/K, 1)}{\Omega(E')} = \frac{|Ш(E'/K)|}{|E'(K)|^2}\prod_v c_v.

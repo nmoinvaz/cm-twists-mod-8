@@ -6,7 +6,7 @@ A one-symbol test that proves rank 0 for twists of Gross's CM curves and decides
 
 1. **Theorem A, proven.** Twist Gross's curve over $`K = \mathbb Q(\sqrt{-d})`$ by a prime $`p`$. One Legendre symbol, or a root count mod $`p`$, decides whether the 2-Selmer group of the twist is 0. Where it is, the twist has rank 0 over $`K`$ and $`Ш[2] = 0`$.
 2. **The test is fast.** It takes milliseconds at a 100-digit prime. Simon's 2-descent, the standard tool for curves over number fields, finished once in 10 minutes from 20 digits on, and never at $`d = 43`$.
-3. **Theorem B, proven.** The same symbol decides the central L-value mod 8. The proof computes the BSD formula of [Burungale and Flach](https://arxiv.org/abs/2206.09874) for the twist, and uses the 2-converse of [Burungale and Tian](https://arxiv.org/abs/2506.03465) where the L-value is 0. Both papers are to appear. So the L-value laws (64) and (65) of theta-laws are theorems at $`p \equiv 3 \pmod 4`$.
+3. **Theorem B, proven.** The same symbol decides the central L-value mod 8. The proof computes the BSD formula of [Burungale and Flach](https://arxiv.org/abs/2206.09874) for the twist, and uses the 2-converse of [Burungale and Tian](https://arxiv.org/abs/2506.03465) where the L-value is 0. The second is to appear in the Annals. So the L-value laws (64) and (65) of theta-laws are theorems at $`p \equiv 3 \pmod 4`$.
 
 ## The test
 
@@ -119,7 +119,7 @@ By Theorem A, the right sides say $`\mathrm{Sel}_2(E_\gamma/K) = 0`$. By Theorem
 
 ## Sources
 
-- **BSD and the 2-converse.** Burungale, Flach, [The conjecture of Birch and Swinnerton-Dyer for certain elliptic curves with complex multiplication](https://arxiv.org/abs/2206.09874); Burungale, Tian, [A rank zero p-converse to a theorem of Gross–Zagier, Kolyvagin and Rubin](https://arxiv.org/abs/2506.03465).
+- **BSD and the 2-converse.** Burungale, Flach, [The conjecture of Birch and Swinnerton-Dyer for certain elliptic curves with complex multiplication](https://arxiv.org/abs/2206.09874), Camb. J. Math. 12 (2024) 357–415; Burungale, Tian, [A rank zero p-converse to a theorem of Gross–Zagier, Kolyvagin and Rubin](https://arxiv.org/abs/2506.03465), Ann. of Math., to appear.
 - **Spins.** Friedlander, Iwaniec, Mazur, Rubin, [The spin of prime ideals](https://arxiv.org/abs/1110.6331); Koymans, Milovic, [Spins of prime ideals and the negative Pell equation](https://arxiv.org/abs/1611.10337).
 - **2-adic L-values of CM curves.** Coates, Kim, Liang, Zhao, [arXiv:1303.5218](https://arxiv.org/abs/1303.5218); Kezuka, [arXiv:1605.08245](https://arxiv.org/abs/1605.08245); Coates, Li, [arXiv:1904.05756](https://arxiv.org/abs/1904.05756); Kezuka, Li, [arXiv:2305.08689](https://arxiv.org/abs/2305.08689); Cai, Li, Zhai, [arXiv:1712.01271](https://arxiv.org/abs/1712.01271).
 - **Simon's 2-descent.** `ell.gp` as [SageMath ships it](https://github.com/sagemath/sage/tree/develop/src/sage/ext_data/pari/simon); its rational sibling became PARI's [`ellrank`](https://pari.math.u-bordeaux.fr/archives/pari-dev-2102/msg00003.html).
