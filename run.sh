@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Regenerate everything in results/ and docs/. Needs uv; PARI comes with cypari2.
+# Regenerate everything in results/ and docs/. Needs uv, and PARI's C library for src/c (brew install pari);
+# the Python scripts get PARI from cypari2.
 set -euo pipefail
 cd "$(dirname "$0")"
 deps=(--with numpy --with sympy --with cypari2)
@@ -15,5 +16,6 @@ uv run "${deps[@]}" python src/check.py > results/check.txt
 uv run "${deps[@]}" python src/validate.py --max 300000 --jobs 8 > results/validate.txt
 uv run "${deps[@]}" python src/spin.py --max 300000 --jobs 8 > results/spin.txt
 uv run "${deps[@]}" python src/quartic.py --max 300000 --jobs 8 > results/quartic.txt
-uv run "${deps[@]}" python src/bench.py --cap 600 --lmax 12 --jobs 8
+make -C src/c
+uv run "${deps[@]}" python src/bench.py --cap 600 --lmax 12 --cmax 16 --jobs 8
 python3 src/graph.py
