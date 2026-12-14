@@ -1,16 +1,46 @@
 # cm-twists-mod-8
 
-Laws (64) and (65) of theta-laws tell when $`L(E_\gamma/K, 1)`$ has the least 2-adic valuation BSD allows. Here $`E`$ is Gross's CM curve over $`K = \mathbb Q(\sqrt{-d})`$, $`d \in \{11, 19, 43, 67, 163\}`$, and $`E_\gamma`$ is its twist by a prime $`p \equiv 3 \pmod 4`$ that splits in $`K`$.
+A one-symbol test that proves rank 0 for twists of Gross's CM curves.
 
-This repo proves the Selmer half of both laws: [Theorem A](PROOF.md#theorem-a). A spin or a root count decides whether $`\mathrm{Sel}_2(E_\gamma/K) = 0`$. Where it is, $`E_\gamma(K)`$ has rank 0 and $`Ш[2] = 0`$, shown in milliseconds even at a 100-digit prime.
+## The claim
 
-The L-value half, [Conjecture B](PROOF.md#conjecture-b), is still open. It holds at every prime below 300,000.
+1. **Theorem A, proven.** Twist Gross's curve over $`K = \mathbb Q(\sqrt{-d})`$ by a prime $`p`$. One Legendre symbol, or a root count mod $`p`$, decides whether the 2-Selmer group of the twist is 0. Where it is, the twist has rank 0 over $`K`$ and $`Ш[2] = 0`$.
+2. **The test is fast.** It takes milliseconds at a 100-digit prime. Simon's 2-descent, the standard tool for curves over number fields, finished once in 10 minutes from 20 digits on, and never at $`d = 43`$.
+3. **Conjecture B, open.** The same symbol decides the central L-value mod 8. It holds at all 31,857 primes below 300,000 where the L-value is not 0.
 
-| | $`d = 11, 19, 67`$ | $`d = 43, 163`$ |
+## The test
+
+$`E`$ is Gross's curve $`y^2 = f(x)`$, $`f = x^3 - 27c_4x - 54c_6`$, with CM by $`O_K`$ and $`d \in \{11, 19, 43, 67, 163\}`$. Let $`L = K(E[2])`$, the field of the roots of $`f`$, cyclic of degree 3 over $`K`$ with generator $`\sigma`$. Let $`p \equiv 3 \pmod 4`$ split in $`K`$, $`\mathfrak p = (\pi)`$ a prime over it, and $`E_\gamma`$ the twist of $`E`$ by $`\gamma = \pm\sqrt{-d}\,\pi`$, with the sign that gives good reduction at 2. Then:
+
+| $`f`$ mod $`p`$ | $`d = 11, 19, 67`$ | $`d = 43, 163`$ |
 |---|---|---|
-| $`f`$ with no root mod $`p`$ | $`\mathrm{Sel}_2 = 0`$ | $`\mathrm{Sel}_2 \cong (\mathbb Z/2)^2`$ |
-| $`f`$ with three roots | $`\mathrm{Sel}_2 = 0`$ exactly where $`(\sigma\varpi/\mathfrak P) = \nu_d(\varpi)`$ | $`\mathrm{Sel}_2 = 0`$ exactly where $`g`$ has no root mod $`p`$ |
-| primes with rank 0 proven | about 5/6 | about 1/4 |
+| no root | $`\mathrm{Sel}_2(E_\gamma/K) = 0`$ | $`\mathrm{Sel}_2(E_\gamma/K) \cong (\mathbb Z/2)^2`$ |
+| three roots | $`\mathrm{Sel}_2(E_\gamma/K) = 0`$ exactly where $`(\sigma\varpi/\mathfrak P) = \nu_d(\varpi)`$ | $`\mathrm{Sel}_2(E_\gamma/K) = 0`$ exactly where $`g`$ has no root mod $`p`$ |
+| share of primes where rank 0 is proven | about 5/6 | about 1/4 |
+
+- **The spin.** $`\varpi`$ generates a prime $`\mathfrak P`$ of $`L`$ over $`\mathfrak p`$, and $`(\sigma\varpi/\mathfrak P)`$ is its spin, as in [Friedlander, Iwaniec, Mazur and Rubin](https://arxiv.org/abs/1110.6331). $`\nu_d`$ is a sign read from $`\varpi \bmod 4`$, from the table in [`results/nu.json`](results/nu.json). Any generator gives the same verdict.
+- **The quartic.** $`g`$ is $`x^4 - 2x - 1`$ at 43 and $`x^4 - 2x^2 - 2x - 2`$ at 163.
+
+At the first three-root primes, the test agrees with a full 2-descent. $`U(p)`$ is the central L-value scaled to an integer, defined [below](#the-l-value-laws):
+
+| $`d`$ | $`p`$ | test | $`\dim \mathrm{Sel}_2`$ by descent | $`U(p)`$ |
+|---|---|---|---|---|
+| 11 | 47 | $`\mathrm{Sel}_2 = 0`$ | 0 | 4 |
+| 11 | 103 | $`\mathrm{Sel}_2 = 0`$ | 0 | 4 |
+| 11 | 163 | $`\mathrm{Sel}_2 \ne 0`$ | 2 | 0 |
+| 11 | 199 | $`\mathrm{Sel}_2 \ne 0`$ | 2 | 8 |
+| 43 | 47 | $`\mathrm{Sel}_2 = 0`$ | 0 | 12 |
+| 43 | 59 | $`\mathrm{Sel}_2 = 0`$ | 0 | 4 |
+| 43 | 487 | $`\mathrm{Sel}_2 \ne 0`$ | 2 | 8 |
+
+## Status
+
+| statement | status | evidence below 300,000 |
+|---|---|---|
+| the test decides $`\mathrm{Sel}_2 = 0`$ | proven, [Theorem A](PROOF.md#theorem-a), computer-assisted | the descent agrees at 32,524 of 32,524 primes |
+| rank 0 and $`Ш[2] = 0`$ where the test says $`\mathrm{Sel}_2 = 0`$ | proven, a corollary | |
+| $`\mathrm{Sel}_2 = 0`$ exactly where $`U(p)`$ has its least 2-adic valuation | open, [Conjecture B](PROOF.md#conjecture-b) | 31,857 of 31,857 primes with $`U \ne 0`$ |
+| laws (64) and (65), $`U(p) \bmod 8`$ by the test | Theorem A with Conjecture B | 10,844 of 10,844 three-root primes |
 
 ## Speed
 
@@ -35,9 +65,9 @@ Ours are the laws and the 2-descent by local conditions of [`selmer.py`](src/sel
 
 [`results/bench.json`](results/bench.json) has every number.
 
-## The laws
+## The L-value laws
 
-Let $`f = x^3 - 27c_4x - 54c_6`$ be the 2-division cubic of $`E`$ and $`L = K(E[2])`$, cyclic cubic over $`K`$ with generator $`\sigma`$. $`U(p) = p^{1/4}|L(\varphi, 1)|/(\pi|\eta(z_d)|^2)`$ is the integer of theta-laws (53). Where $`f`$ has three roots mod $`p`$, $`4 \mid U(p)`$ by law (54) of theta-laws, and:
+$`U(p) = p^{1/4}|L(\varphi, 1)|/(\pi|\eta(z_d)|^2)`$ is an integer, law (53) of theta-laws, where $`\varphi((\beta)) = (\beta/\mathfrak p)\,\beta`$ is the Hecke character of $`E_\gamma`$ and $`L(E_\gamma/K, 1) = |L(\varphi, 1)|^2`$. BSD predicts $`U(p)^2 = 4t\,|Ш|/|E_\gamma(K)_{\mathrm{tors}}|^2`$, with $`t = 1 + \#\{\text{roots of } f \bmod p\}`$. Where $`f`$ has three roots mod $`p`$, $`4 \mid U(p)`$ by law (54) of theta-laws, and:
 
 ```math
 \text{(65)}\quad d = 11, 19, 67:\qquad U(p) \equiv 4 \pmod 8 \iff \Bigl(\frac{\sigma\varpi}{\mathfrak P}\Bigr) = \nu_d(\varpi)
@@ -47,10 +77,7 @@ Let $`f = x^3 - 27c_4x - 54c_6`$ be the 2-division cubic of $`E`$ and $`L = K(E[
 \text{(64)}\quad d = 43, 163:\qquad U(p) \equiv 4 \pmod 8 \iff g \text{ has no root mod } p
 ```
 
-- **The spin.** $`\varpi`$ generates a prime $`\mathfrak P`$ of $`L`$ over $`\mathfrak p`$, and $`(\sigma\varpi/\mathfrak P)`$ is its spin, as in [Friedlander, Iwaniec, Mazur and Rubin](https://arxiv.org/abs/1110.6331). $`\nu_d`$ is a sign read from $`\varpi \bmod 4`$, tabulated in [`results/nu.json`](results/nu.json).
-- **The quartic.** $`g`$ is $`x^4 - 2x - 1`$ at 43 and $`x^4 - 2x^2 - 2x - 2`$ at 163.
-
-Both laws are Theorem A with Conjecture B.
+By Theorem A, the right sides say $`\mathrm{Sel}_2(E_\gamma/K) = 0`$. So both laws are Theorem A with Conjecture B.
 
 ## Proof
 
