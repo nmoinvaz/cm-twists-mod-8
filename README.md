@@ -123,3 +123,7 @@ By Theorem A, the right sides say $`\mathrm{Sel}_2(E_\gamma/K) = 0`$. By Theorem
 - **Spins.** Friedlander, Iwaniec, Mazur, Rubin, [The spin of prime ideals](https://arxiv.org/abs/1110.6331); Koymans, Milovic, [Spins of prime ideals and the negative Pell equation](https://arxiv.org/abs/1611.10337).
 - **2-adic L-values of CM curves.** Coates, Kim, Liang, Zhao, [arXiv:1303.5218](https://arxiv.org/abs/1303.5218); Kezuka, [arXiv:1605.08245](https://arxiv.org/abs/1605.08245); Coates, Li, [arXiv:1904.05756](https://arxiv.org/abs/1904.05756); Kezuka, Li, [arXiv:2305.08689](https://arxiv.org/abs/2305.08689); Cai, Li, Zhai, [arXiv:1712.01271](https://arxiv.org/abs/1712.01271).
 - **Simon's 2-descent.** `ell.gp` as [SageMath ships it](https://github.com/sagemath/sage/tree/develop/src/sage/ext_data/pari/simon); its rational sibling became PARI's [`ellrank`](https://pari.math.u-bordeaux.fr/archives/pari-dev-2102/msg00003.html).
+
+## License
+
+[CC0 1.0](LICENSE): public domain. Simon's scripts, which `run.sh` downloads, are not part of this repository and stay under the GPL.
