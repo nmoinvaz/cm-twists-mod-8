@@ -1,8 +1,8 @@
 """Law 64: the next power of 2 in U(p), from an S4 quartic, at d = 43 and 163.
 
 With d, E, p, 𝔭 and U(p) = p^¼ |L(φ, 1)| / (π |η(ω)|²) as in lvalue.py, let F = Q(θ) be the cubic field of the
-2-division cubic f of (54), of discriminant −4d, and ε the unit of F of norm 1 that generates its units up to sign.
-Let g be the minimal polynomial of √ε₁ + √ε₂ + √ε₃ over the conjugates of ε, with signs whose product is 1. Then g is
+2-division cubic f of (54), of discriminant −4d, and υ the unit of F of norm 1 that generates its units up to sign.
+Let g be the minimal polynomial of √υ₁ + √υ₂ + √υ₃ over the conjugates of υ, with signs whose product is 1. Then g is
 an S4 quartic with cubic resolvent F and quadratic subfield K, and after polredabs
 
     d = 43:   g = x⁴ − 2x − 1           of discriminant −2⁴·43
@@ -16,8 +16,8 @@ With one root, f has none, and 4 | U(p) by (54). So L(φ, 1) ≠ 0 wherever g ha
 primes. theta-laws also gives a line of (64) at p ≡ 1 mod 4, for W(p) of (58); it is not proven, and this script
 leaves it out.
 
-g has four roots exactly where 𝔭 splits completely in M = K(E[2], √ε₁, √ε₂, √ε₃), of group A4 over K: where f has
-three roots e_i mod p and ε(e_i) is a square mod p at each. M is not abelian over K, so no class of π_𝔭 mod a power
+g has four roots exactly where 𝔭 splits completely in M = K(E[2], √υ₁, √υ₂, √υ₃), of group A4 over K: where f has
+three roots ρ_i mod p and υ(ρ_i) is a square mod p at each. M is not abelian over K, so no class of λ mod a power
 of 2 gives (64), as none gives the next power of 2 at d = 11, 19, 67 in (54).
 
 At d = 11, 19, 67 the same construction gives quartics of discriminant −2⁸·d, and they say nothing.
@@ -46,14 +46,14 @@ OTHER = {43: 163, 163: 43}
 
 
 def quartic(pari, d):
-    """g of the docstring, by polredabs, and ε as coefficients in θ"""
+    """g of the docstring, low coefficient first, by polredabs, and υ as coefficients in θ"""
     _, c4, c6 = CURVES[d]
     f = pari(f"x^3 - 27*{c4}*x - 54*{c6}")
     bnf = pari.bnfinit(f, 1)
-    eps = pari.nfbasistoalg(bnf, bnf.bnf_get_fu()[0]).lift()
-    if pari.norm(pari.Mod(eps, f)) == -1:
-        eps = -eps
-    sq = [pari.sqrt(pari.subst(eps, "x", t)) for t in pari.polroots(f)]
+    ups = pari.nfbasistoalg(bnf, bnf.bnf_get_fu()[0]).lift()
+    if pari.norm(pari.Mod(ups, f)) == -1:
+        ups = -ups
+    sq = [pari.sqrt(pari.subst(ups, "x", t)) for t in pari.polroots(f)]                 # √υ₁, √υ₂, √υ₃
     if abs(sq[0] * sq[1] * sq[2] - 1) > 1e-30:
         sq[2] = -sq[2]
     g = pari(1)
@@ -61,7 +61,7 @@ def quartic(pari, d):
         if s[0] * s[1] * s[2] == 1:
             g *= pari("x") - sum(a * b for a, b in zip(s, sq))
     g = pari.polredabs(pari.round(pari.real(g)))
-    return [int(c) for c in pari.Vec(g)][::-1], [str(pari.polcoef(eps, i)) for i in range(3)]
+    return [int(c) for c in pari.Vec(g)][::-1], [str(pari.polcoef(ups, i)) for i in range(3)]
 
 
 def mulmod(a, b, g, p):
@@ -112,32 +112,29 @@ def nroots(g, p):
     return len(a) - 1
 
 
-def roots(pari, f, p):
-    return [int(pari.lift(x)) for x in pari.polrootsmod(f, p)]
-
-
-def init(qs, us):
-    global G, EPS, PARI
-    G, EPS, PARI = qs, us, cypari2.Pari()
+def init(quartics, upsilons):
+    global QUARTIC, UPSILON, PARI
+    QUARTIC, UPSILON, PARI = quartics, upsilons, cypari2.Pari()
 
 
 def job(job):
     d, p = job
     r = next(x for x in range(p) if (x * x - x + (d + 1) // 4) % p == 0)
     U = uval(d, p, r)
-    lev = "zero" if U == 0 else {1: "2 mod 4", 2: "4 mod 8"}.get(v2(U), "8 |")
+    lev = "zero" if U == 0 else ("4 mod 8" if v2(U) == 2 else ("8 |" if v2(U) >= 3 else "2 mod 4"))
     c = Counter()
     c["n"] += 1
-    n = nroots(G[d], p)
+    n = nroots(QUARTIC[d], p)
     c[n, lev] += 1
     c[n] += 1
     if d in OTHER:
-        c["ctrl", nroots(G[OTHER[d]], p), lev] += 1
+        c["ctrl", nroots(QUARTIC[OTHER[d]], p), lev] += 1
     _, c4, c6 = CURVES[d]
-    es = roots(PARI, PARI(f"x^3 - 27*{c4}*x - 54*{c6}"), p)
-    if es:
-        sq = all(pow(int(PARI.lift(PARI.Mod(PARI.subst(PARI(EPS[d]), "x", e), p))), (p - 1) // 2, p) == 1 for e in es)
-        c["M"] += (n == 4) == sq
+    rhos = [int(PARI.lift(x)) for x in PARI.polrootsmod(PARI(f"x^3 - 27*{c4}*x - 54*{c6}"), p)]   # f mod p
+    if rhos:
+        ups = PARI(UPSILON[d])
+        square = all(pow(int(PARI.lift(PARI.Mod(PARI.subst(ups, "x", rho), p))), (p - 1) // 2, p) == 1 for rho in rhos)
+        c["M"] += (n == 4) == square
     else:
         c["M"] += n == 1
     return d, c
@@ -149,12 +146,12 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     args = ap.parse_args()
     pari = cypari2.Pari()
-    qs, us = {}, {}
+    quartics, upsilons = {}, {}
     for d in FIELDS:
-        qs[d], eps = quartic(pari, d)
-        us[d] = " + ".join(f"({c})*x^{i}" for i, c in enumerate(eps))
+        quartics[d], ups = quartic(pari, d)
+        upsilons[d] = " + ".join(f"({c})*x^{i}" for i, c in enumerate(ups))
     jobs = sorted(((d, p) for d in FIELDS for p in primes(d, args.max)), key=lambda j: -j[1])
-    with multiprocessing.Pool(args.jobs, initializer=init, initargs=(qs, us)) as pool:
+    with multiprocessing.Pool(args.jobs, initializer=init, initargs=(quartics, upsilons)) as pool:
         parts = pool.map(job, jobs, chunksize=8)
     print(f"# p < {args.max:,}, p ≡ 3 mod 4 split in K; g the quartic of the unit of F of norm 1")
     for d in FIELDS:
@@ -162,11 +159,11 @@ def main():
         for dd, o in parts:
             if dd == d:
                 c.update(o)
-        g = str(cypari2.Pari()(f"Pol({qs[d][::-1]})")).replace("*", "")
+        g = str(pari(f"Pol({quartics[d][::-1]})")).replace("*", "")
         line = (f"(64) d = {d}, g = {g}: {c['n']} p; g with 0 roots at {c[0]}, U ≡ 4 mod 8 at {c[0, '4 mod 8']}; "
                 f"4 roots at {c[4]}, 8 | U at {c[4, '8 |'] + c[4, 'zero']} (U = 0 at {c[4, 'zero']}); "
                 f"1 root at {c[1]}, U ≡ 4 mod 8 at {c[1, '4 mod 8']}; 2 roots at {c[2]}; "
-                f"4 roots ⇔ ε a square at the three roots of f at {c['M']}")
+                f"4 roots ⇔ υ a square at the three roots of f at {c['M']}")
         if d in OTHER:
             n0 = sum(v for k, v in c.items() if isinstance(k, tuple) and k[:2] == ("ctrl", 0))
             n4 = sum(v for k, v in c.items() if isinstance(k, tuple) and k[:2] == ("ctrl", 4))
