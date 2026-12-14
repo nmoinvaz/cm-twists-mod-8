@@ -73,7 +73,7 @@ $`L`$ is totally complex, so the product formula leaves only the places in a sym
 - **The own prime.** With $`\pi = N(\varpi)`$, $`\varpi_j/\pi = (\varpi_k\varpi_l)^{-1}`$, so its symbol at $`\mathfrak P_j`$ is $`ss'`$.
 - **No root.** A class at $`\mathfrak p O_L`$ is decided by the Legendre symbol of its norm. The norms of the fixed generators are $`\pm 1, \pm 2`$, and $`(2/p)`$ is fixed by $`\pi \bmod 8`$.
 
-So $`\dim \mathrm{Sel}_2(E_\gamma/K) = \Phi(c, s)`$ when $`f`$ has three roots, with $`c`$ the class of $`\varpi`$ at $`\mathfrak Q`$, and a function of $`\pi \bmod 8`$ when it has none ([`phi.py`](src/phi.py)). $`\Phi`$ equals the direct descent of `selmer.py` at all 4,075 primes below 30,000 in the five fields.
+So $`\dim \mathrm{Sel}_2(E_\gamma/K) = \Phi(c, s)`$ when $`f`$ has three roots, with $`c`$ the class of $`\varpi`$ at $`\mathfrak Q`$, and a function of $`\pi \bmod 8`$ when it has none ([`phi.py`](src/phi.py)). $`\Phi`$ equals the direct descent of `selmer.py` at all 32,524 primes below 300,000 in the five fields ([`results/validate.txt`](results/validate.txt)).
 
 ### The finite check
 
@@ -92,7 +92,7 @@ At 43 and 163, $`\Phi(c, s) = 0`$ exactly where the conjugates of the unit $`\up
 
 Given BSD's formula above, this is the statement that $`Ш[2] = 0`$ exactly where $`U`$ has its least 2-adic valuation, $`1 + v_2(t)/2`$. So (64) at $`p \equiv 3 \pmod 4`$ is Theorem A2 with Conjecture B, and (65) is Theorem A1 with Conjecture B.
 
-**Evidence.** [`results/validate.txt`](results/validate.txt) tests it at every prime below 300,000 in the five fields; [`results/spin.txt`](results/spin.txt) tests (65) at every three-root prime below 300,000 with $`\nu_d`$ from Theorem A, nothing fitted.
+**Evidence.** [`results/validate.txt`](results/validate.txt) tests it at every prime below 300,000 in the five fields, and it holds at all 31,857 with $`U \ne 0`$; [`results/spin.txt`](results/spin.txt) tests (65) at every three-root prime below 300,000 with $`\nu_d`$ from Theorem A, nothing fitted.
 
 **Why it is open.**
 - **What is known.** Rubin's theorem gives $`E_\gamma(K)`$ and $`Ш`$ finite where $`L(\varphi, 1) \ne 0`$, but not the 2-part of BSD. Neither direction of Conjecture B follows: each needs the 2-part of BSD, or a converse theorem at 2, for $`E_\gamma/K`$. 2 is inert in $`K`$, so $`E_\gamma`$ is supersingular at 2.
