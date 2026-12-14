@@ -16,13 +16,24 @@ The L-value half, [Conjecture B](PROOF.md#conjecture-b), is still open. It holds
 
 ![Time to show rank 0 at one prime](docs/perf.svg)
 
-Both laws stay in milliseconds up to 100 digits:
-- (65) needs one generator of a prime of $`L`$ and one Legendre symbol: 8 ms.
-- (64) needs a root count of a quartic: 4 ms.
+Ours are the laws and the 2-descent by local conditions of [`selmer.py`](src/selmer.py). The existing methods are Denis Simon's 2-descent and the L-series sum. The laws come in Python and in C:
 
-Denis Simon's 2-descent, the open-source tool for curves over number fields, needs about a second up to 16 digits at $`d = 11`$. From 20 digits it reaches the 10-minute cap, except once at 30 digits (3 min). At $`d = 43`$ it finishes at no size: it reaches the cap, or once fills PARI's 2 GB stack.
+| at 100 digits | Python | C |
+|---|---|---|
+| ours: (65) at $`d = 11`$ | 7.8 ms | 7.6 ms |
+| ours: (64) at $`d = 43`$ | 4.3 ms | 0.43 ms |
+| ours: descent by local conditions | 22 ms | |
+| existing: Simon's 2-descent | stopped at the 10-min cap | |
+| existing: L-series sum at $`d = 11`$ | | $`\ge 10^{44}`$ s, extrapolated |
 
-The 2-descent by local conditions of [`selmer.py`](src/selmer.py) proves the same thing as the laws in 22 ms at 100 digits. Summing the L-series grows like $`\sqrt p`$: 75–115 s at 12 digits, and at least $`10^{46}`$ s at 100. [`results/bench.json`](results/bench.json) has the numbers.
+- **(65).** Almost all of its time goes to finding a generator of a prime of $`L`$ inside PARI, which both versions call. So C barely helps.
+- **(64).** A root count of a quartic mod $`p`$. The Python version does the polynomial arithmetic itself, while C calls PARI's `FpX_nbroots`, so C is 10 times faster: 1 µs at 4 digits.
+- **Simon's 2-descent**, the open-source tool for curves over number fields, as SageMath ships it. It runs as a GP script.
+  - At $`d = 11`$ it needs about a second up to 16 digits. From 20 digits it reaches the cap, except once at 30 digits (3 min).
+  - At $`d = 43`$ it finishes at no size: it reaches the cap, or once fills PARI's 2 GB stack.
+- **The L-series sum** grows like $`\sqrt p`$. In C it is 20 to 37 times faster than in Python: 2.1 s against 75 s at 12 digits at $`d = 11`$, and 5 to 6 min at 16 digits. The dashed line carries it on as $`\sqrt p`$, a lower bound.
+
+[`results/bench.json`](results/bench.json) has every number.
 
 ## The laws
 
@@ -66,11 +77,13 @@ Both laws are Theorem A with Conjecture B.
 | [`check.py`](src/check.py) | the finite check of Theorem A, and $`\nu_d`$ |
 | [`spin.py`](src/spin.py), [`quartic.py`](src/quartic.py) | (65) and (64) against $`U(p)`$ |
 | [`validate.py`](src/validate.py) | Lemma 3 and Conjecture B at every prime |
+| [`c/law.c`](src/c/law.c) | (65) and (64) in C, with PARI's library |
+| [`c/lseries.c`](src/c/lseries.c) | the L-series sum of `heegner.py` in C |
 | [`bench.py`](src/bench.py), [`graph.py`](src/graph.py) | the timings and the graph |
 
 [`heegner.py`](src/heegner.py), [`heegner3.py`](src/heegner3.py), [`heegner5.py`](src/heegner5.py) and [`common.py`](src/common.py) come unchanged from theta-laws. They compute $`U(p)`$ by the L-series. [`data_graphs.py`](src/data_graphs.py) is vendored for the graph.
 
-`./run.sh` regenerates everything. It needs `uv`; PARI comes with `cypari2`.
+`./run.sh` regenerates everything. It needs `uv`, and PARI's C library for `src/c` (`brew install pari`); the Python scripts get PARI from `cypari2`.
 
 ## Sources
 
