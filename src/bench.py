@@ -10,7 +10,7 @@ Each time excludes the setup of the fields, done once per d. The law and the des
 With --reuse, Simon's times and the L-series come from the last results/bench.json where p is the same.
 Writes results/bench.json for graph.py. Build the C programs first with make -C src/c.
 
-usage: uv run --with numpy --with sympy --with cypari2 python src/bench.py [--cap 600] [--jobs 4] [--reuse]
+usage: uv run --with numpy --with cypari2 python src/bench.py [--cap 600] [--jobs 4] [--reuse]
 """
 
 import argparse

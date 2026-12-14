@@ -13,11 +13,8 @@ As p splits in K, g has 0, 1 or 4 roots mod p, and
     (64) U(p) ≡ 4 (mod 8) if g has no root mod p,   8 | U(p) if it has four
 
 With one root, f has none, and 4 | U(p) by (54). So L(φ, 1) ≠ 0 wherever g has no root mod p, a quarter of the
-primes. At p ≡ 1 mod 4, with W(p) of (58) and π_𝔭 the generator of 𝔭 of trace a_p, 8 | W(p) by (58), and
-
-    (64) W(p) ≡ 8 (mod 16) if g has no root mod p and π_𝔭³ ≡ 1 (mod 4),   16 | W(p) if π_𝔭³ ≡ −1 or g has four roots
-
-so L(φ, 1) ≠ 0 at an eighth of these primes.
+primes. theta-laws also gives a line of (64) at p ≡ 1 mod 4, for W(p) of (58); it is not proven, and this script
+leaves it out.
 
 g has four roots exactly where 𝔭 splits completely in M = K(E[2], √ε₁, √ε₂, √ε₃), of group A4 over K: where f has
 three roots e_i mod p and ε(e_i) is a square mod p at each. M is not abelian over K, so no class of π_𝔭 mod a power
@@ -25,16 +22,14 @@ of 2 gives (64), as none gives the next power of 2 at d = 11, 19, 67 in (54).
 
 At d = 11, 19, 67 the same construction gives quartics of discriminant −2⁸·d, and they say nothing.
 
-The script computes U(p) as heegner.py does and W(p) as heegner5.py does, at one prime over each p below --max, and g
-from F by PARI.
+The script computes U(p) as heegner.py does, at one prime over each p below --max, and g from F by PARI.
 
-Controls: the quartic of the other field, 43 ↔ 163, at both classes of p mod 4; the fields 11, 19, 67 with their own
-quartics.
+Controls: the quartic of the other field, 43 ↔ 163; the fields 11, 19, 67 with their own quartics.
 
 Theorem A of PROOF.md proves that, where f has three roots, g has no root mod p exactly where Sel₂(E_γ/K) = 0, and
-Theorem B that this is where U(p) ≡ 4 mod 8. So (64) at p ≡ 3 mod 4 is proven. The line at p ≡ 1 mod 4 is not covered.
+Theorem B that this is where U(p) ≡ 4 mod 8. So (64) is proven.
 
-usage: uv run --with numpy --with sympy --with cypari2 python src/quartic.py [--max 300000] [--jobs 4]
+usage: uv run --with numpy --with cypari2 python src/quartic.py [--max 300000] [--jobs 4]
 """
 
 import argparse
@@ -45,9 +40,7 @@ from collections import Counter
 
 import cypari2
 
-import heegner5
 from heegner import CURVES, eta2, lval, primes
-from heegner3 import ap, field, gen
 
 FIELDS = (43, 163, 11, 19, 67)
 OTHER = {43: 163, 163: 43}
@@ -129,36 +122,8 @@ def init(qs, us):
     G, EPS, PARI = qs, us, cypari2.Pari()
 
 
-def wjob(d, p):
-    """the p ≡ 1 mod 4 line, by the class of W(p) mod 16"""
-    r = (-heegner5.roots(d, p)[0]) % p
-    W = round((d * p) ** 0.25 * abs(heegner5.lval(d, p, r)[0]) / (math.pi * eta2(d)))
-    v = 9 if W == 0 else (W & -W).bit_length() - 1
-    A, B = gen(d, p, r)
-    if 2 * A + field(d)[1] * B != ap(d, p):
-        A, B = -A, -B
-    plus = heegner5.ring4(d, A, B) == (1, 0)
-    c = Counter()
-    c["W n"] += 1
-    c["W 8 |"] += v >= 3
-    for key, g in (("W", G[d]), ("W ctrl", G[OTHER[d]])):
-        n = nroots(g, p)
-        if n == 0 and plus:
-            c[key, "low"] += 1
-            c[key, "low", "8 mod 16"] += v == 3
-        elif n == 4 or not plus:
-            c[key, "high"] += 1
-            c[key, "high", "16 |"] += v >= 4
-        else:
-            c[key, "one"] += 1
-            c[key, "one", "8 mod 16"] += v == 3
-    return d, c
-
-
 def job(job):
     d, p = job
-    if p % 4 == 1:
-        return wjob(d, p)
     r = next(x for x in range(p) if (x * x - x + (d + 1) // 4) % p == 0)
     U = round(p ** 0.25 * abs(lval(d, p, r)[0]) / (math.pi * eta2(d)))
     v = 9 if U == 0 else (U & -U).bit_length() - 1
@@ -190,9 +155,7 @@ def main():
     for d in FIELDS:
         qs[d], eps = quartic(pari, d)
         us[d] = " + ".join(f"({c})*x^{i}" for i, c in enumerate(eps))
-    jobs = [(d, p) for d in FIELDS for p in primes(d, args.max)]
-    jobs += [(d, p) for d in OTHER for p in heegner5.primes(d, args.max)]
-    jobs.sort(key=lambda j: -j[1])
+    jobs = sorted(((d, p) for d in FIELDS for p in primes(d, args.max)), key=lambda j: -j[1])
     with multiprocessing.Pool(args.jobs, initializer=init, initargs=(qs, us)) as pool:
         parts = pool.map(job, jobs, chunksize=8)
     print(f"# p < {args.max:,}, p ≡ 3 mod 4 split in K; g the quartic of the unit of F of norm 1")
@@ -212,17 +175,6 @@ def main():
             line += (f"; control, g of {OTHER[d]}: 0 roots at {n0}, U ≡ 4 mod 8 at {c['ctrl', 0, '4 mod 8']}; "
                      f"4 roots at {n4}, 8 | U at {c['ctrl', 4, '8 |'] + c['ctrl', 4, 'zero']}")
         print(line)
-    for d in OTHER:
-        c = Counter()
-        for dd, o in parts:
-            if dd == d:
-                c.update(o)
-        print(f"(64) d = {d}, p ≡ 1 mod 4: {c['W n']} p, 8 | W at {c['W 8 |']}; g with no root and π³ ≡ 1 mod 4 at "
-              f"{c['W', 'low']}, W ≡ 8 mod 16 at {c['W', 'low', '8 mod 16']}; π³ ≡ −1 mod 4 or g with four roots at "
-              f"{c['W', 'high']}, 16 | W at {c['W', 'high', '16 |']}; g with one root and π³ ≡ 1 at {c['W', 'one']}, "
-              f"W ≡ 8 mod 16 at {c['W', 'one', '8 mod 16']}; control, g of {OTHER[d]}: W ≡ 8 mod 16 at "
-              f"{c['W ctrl', 'low', '8 mod 16']} of {c['W ctrl', 'low']}, 16 | W at {c['W ctrl', 'high', '16 |']} of "
-              f"{c['W ctrl', 'high']}")
 
 
 if __name__ == "__main__":

@@ -113,7 +113,7 @@ By Theorem A, the right sides say $`\mathrm{Sel}_2(E_\gamma/K) = 0`$. By Theorem
 | [`c/lseries.c`](src/c/lseries.c) | the L-series sum of `heegner.py` in C |
 | [`bench.py`](src/bench.py), [`graph.py`](src/graph.py) | the timings and the graph |
 
-[`heegner.py`](src/heegner.py), [`heegner3.py`](src/heegner3.py), [`heegner5.py`](src/heegner5.py) and [`common.py`](src/common.py) come unchanged from theta-laws. They compute $`U(p)`$ by the L-series. [`data_graphs.py`](src/data_graphs.py) is vendored for the graph.
+[`heegner.py`](src/heegner.py) and [`common.py`](src/common.py) come unchanged from theta-laws. They compute $`U(p)`$ by the L-series. [`data_graphs.py`](src/data_graphs.py) is vendored for the graph.
 
 `./run.sh` regenerates everything. It needs `uv`, and PARI's C library for `src/c` (`brew install pari`); the Python scripts get PARI from `cypari2`.
 

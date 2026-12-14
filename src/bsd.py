@@ -9,7 +9,7 @@ For each p ≡ 3 mod 4 split in K, p > 3, at d = 11, 19, 43, 67, 163, and the tw
   - where U(p) ≠ 0, |Ш| = U²/4t is a perfect square, as Cassels's pairing requires;
   - below --lmax, PARI's L(E_γ/K, 1) equals |L(φ, 1)|² for φ((β)) = (β/𝔭)β, as heegner.lval sums it.
 
-usage: uv run --with numpy --with sympy --with cypari2 python src/bsd.py [--max 300000] [--lmax 150] [--jobs 4]
+usage: uv run --with numpy --with cypari2 python src/bsd.py [--max 300000] [--lmax 150] [--jobs 4]
 """
 
 import argparse

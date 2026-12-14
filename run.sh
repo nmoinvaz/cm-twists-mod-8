@@ -3,7 +3,7 @@
 # the Python scripts get PARI from cypari2.
 set -euo pipefail
 cd "$(dirname "$0")"
-deps=(--with numpy --with sympy --with cypari2)
+deps=(--with numpy --with cypari2)
 
 # Denis Simon's 2-descent for number fields, as SageMath ships it, for the benchmark only
 mkdir -p simon

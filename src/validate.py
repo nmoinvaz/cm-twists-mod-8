@@ -5,7 +5,7 @@ dim Sel₂(E_γ/K) by the descent of selmer.py, and Φ of phi.py from the class 
 Φ = dim Sel₂, which is Lemma 3, and Theorem B: Sel₂ = 0 exactly where 2 v₂(U) = 2 + v₂(t), t = 1 + #roots of f
 mod p, the least valuation U(p)² = 4t·|Ш| allows. Where U = 0 it counts the Selmer ranks, none of which may be 0.
 
-usage: uv run --with numpy --with sympy --with cypari2 python src/validate.py [--max 300000] [--jobs 4]
+usage: uv run --with numpy --with cypari2 python src/validate.py [--max 300000] [--jobs 4]
 """
 
 import argparse
