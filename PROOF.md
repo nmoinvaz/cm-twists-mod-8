@@ -76,7 +76,7 @@ $`L`$ is totally complex, so the product formula leaves only the places in a sym
 - **The own prime.** With $`\lambda = N(\varpi)`$, $`\varpi_j/\lambda = (\varpi_k\varpi_l)^{-1}`$, so its symbol at $`\mathfrak P_j`$ is $`ss'`$.
 - **No root.** A class at $`\mathfrak p O_L`$ is decided by the Legendre symbol of its norm. The norms of the fixed generators are $`\pm 1, \pm 2`$, and $`(2/p)`$ is fixed by $`\lambda \bmod 8`$.
 
-So $`\dim \mathrm{Sel}_2(E_\gamma/K) = \Phi(c, s)`$ when $`f`$ has three roots, with $`c`$ the class of $`\varpi`$ at $`\mathfrak Q`$, and a function of $`\lambda \bmod 8`$ when it has none ([`phi.py`](src/phi.py)). $`\Phi`$ equals the direct descent of `selmer.py` at all 32,524 primes below 300,000 in the five fields ([`results/validate.txt`](results/validate.txt)).
+So $`\dim \mathrm{Sel}_2(E_\gamma/K) = \Phi(c, s)`$ when $`f`$ has three roots, with $`c`$ the class of $`\varpi`$ at $`\mathfrak Q`$, and a function of $`\lambda \bmod 8`$ when it has none ([`phi.py`](src/phi.py)). $`\Phi`$ equals the direct descent of `selmer.py` at all 32,525 primes below 300,000 in the five fields ([`results/validate.txt`](results/validate.txt)).
 
 ### The finite check
 
@@ -163,11 +163,11 @@ $`Ш`$ is finite, so Cassels's alternating pairing makes $`|Ш|`$ a square, and 
 
 ### Evidence
 
-- **The inputs.** [`results/bsd.txt`](results/bsd.txt) checks them at all 32,524 primes below 300,000 in the five fields ([`bsd.py`](src/bsd.py)):
+- **The inputs.** [`results/bsd.txt`](results/bsd.txt) checks them at all 32,525 primes below 300,000 in the five fields ([`bsd.py`](src/bsd.py)):
   - the minimal discriminant, conductor, reduction type and Tamagawa number of Lemma 1;
   - Lemma 5;
   - Lemma 6, to 30 digits;
   - that $`U(p)^2/4t`$ is a perfect square wherever $`U(p) \ne 0`$;
   - Lemma 4 against PARI's `lfun` below 150.
-- **Part 2.** [`results/validate.txt`](results/validate.txt) checks it at all 32,524 primes below 300,000. Of these, 31,857 have $`U(p) \ne 0`$, and the other 667 all have $`\mathrm{Sel}_2 \ne 0`$.
+- **Part 2.** [`results/validate.txt`](results/validate.txt) checks it at all 32,525 primes below 300,000. Of these, 31,858 have $`U(p) \ne 0`$, and the other 667 all have $`\mathrm{Sel}_2 \ne 0`$.
 - **(65).** [`results/spin.txt`](results/spin.txt) tests it at every three-root prime below 300,000, with $`\nu_d`$ from Theorem A and nothing fitted.

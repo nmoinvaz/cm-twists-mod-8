@@ -38,8 +38,8 @@ def v2(n):
 
 
 def primes(d, top):
-    """the primes 11 ≤ p < top with p ≡ 3 mod 4 split in K"""
-    return [p for p in range(11, top, 4) if p != d and isprime(p) and legendre(-d, p) == 1]
+    """the primes 3 < p < top with p ≡ 3 mod 4 split in K"""
+    return [p for p in range(7, top, 4) if p != d and isprime(p) and legendre(-d, p) == 1]
 
 
 def eta2(d):

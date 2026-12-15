@@ -37,10 +37,10 @@ At the first three-root primes, the test agrees with a full 2-descent. $`U(p)`$ 
 
 | statement | status | evidence below 300,000 |
 |---|---|---|
-| the test decides $`\mathrm{Sel}_2 = 0`$ | proven, [Theorem A](PROOF.md#theorem-a), computer-assisted | the descent agrees at 32,524 of 32,524 primes |
+| the test decides $`\mathrm{Sel}_2 = 0`$ | proven, [Theorem A](PROOF.md#theorem-a), computer-assisted | the descent agrees at 32,525 of 32,525 primes |
 | rank 0 and $`Ш[2] = 0`$ where the test says $`\mathrm{Sel}_2 = 0`$ | proven, a corollary | |
-| BSD for $`E_\gamma/K`$ where $`U(p) \ne 0`$: $`U(p)^2 = 4t\,\lvert Ш\rvert`$ | proven, [Theorem B](PROOF.md#theorem-b), from Burungale and Flach | its inputs at 32,524 of 32,524 primes |
-| $`\mathrm{Sel}_2 = 0`$ exactly where $`U(p)`$ has its least 2-adic valuation | proven, Theorem B, with Burungale and Tian where $`U = 0`$ | 31,857 of 31,857 primes with $`U \ne 0`$; $`\mathrm{Sel}_2 \ne 0`$ at all 667 with $`U = 0`$ |
+| BSD for $`E_\gamma/K`$ where $`U(p) \ne 0`$: $`U(p)^2 = 4t\,\lvert Ш\rvert`$ | proven, [Theorem B](PROOF.md#theorem-b), from Burungale and Flach | its inputs at 32,525 of 32,525 primes |
+| $`\mathrm{Sel}_2 = 0`$ exactly where $`U(p)`$ has its least 2-adic valuation | proven, Theorem B, with Burungale and Tian where $`U = 0`$ | 31,858 of 31,858 primes with $`U \ne 0`$; $`\mathrm{Sel}_2 \ne 0`$ at all 667 with $`U = 0`$ |
 | laws (64) and (65) at $`p \equiv 3 \pmod 4`$, $`U(p) \bmod 8`$ by the test | proven, Theorems A and B | 10,844 of 10,844 three-root primes |
 
 ## Speed
@@ -96,8 +96,8 @@ By Theorem A, the right sides say $`\mathrm{Sel}_2(E_\gamma/K) = 0`$. By Theorem
 | [`check.txt`](results/check.txt) | the finite check of Theorem A | holds in all five fields |
 | [`spin.txt`](results/spin.txt) | (65) at the three-root primes below 300,000, $`\nu_d`$ from Theorem A, none fitted | 5,997 of 5,997 with $`U \ne 0`$; all 496 zeros where the spin $`\ne \nu_d`$ |
 | [`quartic.txt`](results/quartic.txt) | (64) below 300,000, at $`p \equiv 3 \pmod 4`$ | 3,259 of 3,259 with no root; 1,092 of 1,092 with four |
-| [`validate.txt`](results/validate.txt) | Lemma 3 and Theorem B at every prime below 300,000 | Lemma 3 at 32,524 of 32,524; Theorem B at 31,857 of 31,857 with $`U \ne 0`$, and at all 667 with $`U = 0`$ |
-| [`bsd.txt`](results/bsd.txt) | the inputs of Theorem B at every prime below 300,000: reduction, Tamagawa number, torsion, period, $`\lvert Ш\rvert`$ a square | all hold at 32,524 of 32,524 |
+| [`validate.txt`](results/validate.txt) | Lemma 3 and Theorem B at every prime below 300,000 | Lemma 3 at 32,525 of 32,525; Theorem B at 31,858 of 31,858 with $`U \ne 0`$, and at all 667 with $`U = 0`$ |
+| [`bsd.txt`](results/bsd.txt) | the inputs of Theorem B at every prime below 300,000: reduction, Tamagawa number, torsion, period, $`\lvert Ш\rvert`$ a square | all hold at 32,525 of 32,525 |
 
 ## Scripts
 
